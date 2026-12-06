@@ -11,6 +11,8 @@ import {
   ShieldCheck,
   AlertTriangle,
   RefreshCw,
+  Upload,
+  X,
 } from 'lucide-react';
 
 interface VehicleModalProps {
@@ -106,6 +108,35 @@ export function VehicleModal({
     } finally {
       setIsVerifying(false);
     }
+  };
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxWidth = 800;
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          setImageUrl(canvas.toDataURL('image/jpeg', 0.75));
+        } else if (typeof reader.result === 'string') {
+          setImageUrl(reader.result);
+        }
+      };
+      if (typeof reader.result === 'string') {
+        img.src = reader.result;
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -342,18 +373,51 @@ export function VehicleModal({
           </div>
         </div>
 
-        {/* Photo URL */}
+        {/* Photo Upload */}
         <div>
-          <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
-            Vehicle Photo Image URL (Optional)
+          <label className="block text-xs font-medium text-[#525252] mb-1.5">
+            Vehicle photo (optional)
           </label>
-          <input
-            type="url"
-            placeholder="https://images.unsplash.com/..."
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600"
-          />
+          {imageUrl ? (
+            <div className="flex items-center gap-3 p-2.5 rounded-lg border border-black/[0.12] bg-[#fafafa]">
+              <img
+                src={imageUrl}
+                alt="Vehicle preview"
+                className="w-16 h-12 rounded-md object-cover border border-black/[0.08] shrink-0"
+              />
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-medium text-[#171717]">Photo attached</p>
+                <label className="text-xs text-[#2563EB] hover:underline cursor-pointer">
+                  Replace photo
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              <button
+                type="button"
+                onClick={() => setImageUrl('')}
+                aria-label="Remove photo"
+                className="p-1.5 text-[#737373] hover:text-[#dc2626] rounded-md hover:bg-neutral-200/60 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            </div>
+          ) : (
+            <label className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg border border-dashed border-black/[0.2] bg-[#fafafa] hover:bg-[#f4f4f5] text-xs font-medium text-[#525252] cursor-pointer transition-colors">
+              <Upload className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
+              <span>Upload vehicle photo (JPG, PNG, WebP)</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handlePhotoUpload}
+                className="hidden"
+              />
+            </label>
+          )}
         </div>
 
         {/* Notes */}
