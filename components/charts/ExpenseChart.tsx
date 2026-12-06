@@ -10,10 +10,26 @@ interface ExpenseChartProps {
   currency?: string;
 }
 
-export function ExpenseChart({ expenses, currency = 'INR' }: ExpenseChartProps) {
+export function ExpenseChart({
+  expenses,
+  currency = 'INR',
+}: ExpenseChartProps) {
   const [activeMonth, setActiveMonth] = useState<number | null>(null);
 
-  const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTH_NAMES = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
 
   // Group expenses by 6 recent calendar months
   const now = new Date();
@@ -43,9 +59,13 @@ export function ExpenseChart({ expenses, currency = 'INR' }: ExpenseChartProps) 
         <div>
           <div className="flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-blue-600" />
-            <h3 className="font-bold text-slate-900">Monthly Expense Breakdown</h3>
+            <h3 className="font-bold text-slate-900">
+              Monthly Expense Breakdown
+            </h3>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">Automotive maintenance & operational spending trend</p>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Automotive maintenance & operational spending trend
+          </p>
         </div>
         <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg">
           Last 6 Months
@@ -77,9 +97,9 @@ export function ExpenseChart({ expenses, currency = 'INR' }: ExpenseChartProps) 
               {/* Bar Fill */}
               <div
                 style={{ height: `${heightPercent}%` }}
-                className={`w-full max-w-[42px] rounded-t-lg transition-all duration-300 ${
+                className={`w-full max-w-[42px] rounded-t-lg transition-colors duration-300 ${
                   isSelected
-                    ? 'bg-blue-600 shadow-md shadow-blue-500/20'
+                    ? 'bg-blue-600 '
                     : 'bg-slate-200 group-hover:bg-blue-500/80'
                 }`}
               />
@@ -94,7 +114,9 @@ export function ExpenseChart({ expenses, currency = 'INR' }: ExpenseChartProps) 
           <div key={idx} className="flex-1 text-center">
             <span
               className={`text-xs font-medium ${
-                activeMonth === idx ? 'text-blue-600 font-bold' : 'text-slate-500'
+                activeMonth === idx
+                  ? 'text-blue-600 font-bold'
+                  : 'text-slate-500'
               }`}
             >
               {m.label}

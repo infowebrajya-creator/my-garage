@@ -19,7 +19,8 @@ import {
   UserPlus,
   Receipt,
   FileCheck,
-  Shield
+  Shield,
+  Calendar
 } from 'lucide-react';
 
 import { MobileDashboardView } from './MobileDashboardView';
@@ -60,6 +61,72 @@ export function DashboardOverview() {
 
   const totalExpenseSum = expenses.reduce((acc, e) => acc + e.amount, 0);
 
+  // Compute monthly expenses from live expense records
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const parsedExpenses = expenses
+    .map((e) => ({ ...e, parsedDate: new Date(e.date) }))
+    .filter((e) => !Number.isNaN(e.parsedDate.getTime()));
+  const currentYear = new Date().getFullYear();
+  const hasCurrentYearExpenses = parsedExpenses.some((e) => e.parsedDate.getFullYear() === currentYear);
+  const targetYear = hasCurrentYearExpenses
+    ? currentYear
+    : parsedExpenses.reduce((max, e) => Math.max(max, e.parsedDate.getFullYear()), currentYear);
+
+  const monthlyTotals = monthNames.map((month, idx) => {
+    const amount = parsedExpenses
+      .filter((e) => e.parsedDate.getFullYear() === targetYear && e.parsedDate.getMonth() === idx)
+      .reduce((sum, e) => sum + e.amount, 0);
+    return { month, idx, amount };
+  });
+  const maxMonthlyExpense = Math.max(...monthlyTotals.map((m) => m.amount), 0);
+  const latestActiveMonthIdx =
+    hasCurrentYearExpenses
+      ? new Date().getMonth()
+      : monthlyTotals.reduce((last, m) => (m.amount > 0 ? m.idx : last), 0);
+
+  // Compute recent activities from live services, expenses, documents, and drivers
+  const recentActivities = [
+    ...services.map((s) => {
+      const veh = vehicles.find((v) => v.id === s.vehicleId);
+      return {
+        id: `srv-${s.id}`,
+        kind: 'service' as const,
+        title: `Maintenance — ${s.serviceType}`,
+        detail: `${veh ? veh.registrationNumber : 'Vehicle'} · ${s.garageName}`,
+        date: s.createdAt || s.serviceDate,
+      };
+    }),
+    ...expenses.map((e) => {
+      const veh = vehicles.find((v) => v.id === e.vehicleId);
+      return {
+        id: `exp-${e.id}`,
+        kind: 'expense' as const,
+        title: `Expense — ${e.category}`,
+        detail: `${veh ? veh.registrationNumber : 'Fleet'} · ${formatCurrency(e.amount, settings.currency)}`,
+        date: e.createdAt || e.date,
+      };
+    }),
+    ...documents.map((d) => {
+      const veh = vehicles.find((v) => v.id === d.vehicleId);
+      return {
+        id: `doc-${d.id}`,
+        kind: 'document' as const,
+        title: `Document — ${d.type}`,
+        detail: `${veh ? veh.registrationNumber : 'Fleet'} · ${d.documentNumber}`,
+        date: d.createdAt || d.issueDate,
+      };
+    }),
+    ...(drivers || []).map((drv) => ({
+      id: `drv-${drv.id}`,
+      kind: 'driver' as const,
+      title: `Driver — ${drv.name}`,
+      detail: `${drv.licenseNumber} · ${drv.status}`,
+      date: drv.createdAt,
+    })),
+  ]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 4);
+
   return (
     <>
       {/* Mobile Dashboard View */}
@@ -68,31 +135,32 @@ export function DashboardOverview() {
       {/* Desktop Dashboard View */}
       <div className="hidden md:block space-y-6">
         {/* Top Banner Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <div className="flex items-center gap-3.5">
             <img
               src="/images/webrajya_logo_badge.png"
               alt="WebRajya My Garage Logo"
-              className="w-14 h-14 object-contain shrink-0"
+              className="w-11 h-11 object-contain shrink-0"
             />
             <div>
-              <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Dashboard Overview</h2>
-              <p className="text-xs text-slate-500 mt-1">
-                Welcome back, <strong className="text-slate-800">{settings.name}</strong>! WebRajya My Garage operational metrics.
+              <h2 className="text-xl font-medium text-[#171717]">Fleet overview</h2>
+              <p className="text-xs text-[#737373] mt-0.5">
+                Operational summary for <span className="text-[#525252] font-medium">{settings.name}</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="px-3.5 py-2 bg-slate-100/80 rounded-xl text-xs font-bold text-slate-700 border border-slate-200/80">
-              📅 01 Oct 2026 - 31 Oct 2026
+          <div className="flex items-center gap-2.5">
+            <div className="h-9 px-3 bg-[#f4f4f5] rounded-lg text-xs font-mono text-[#525252] border border-black/[0.08] flex items-center gap-2 tabular-nums">
+              <Calendar className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} />
+              <span>01 Oct 2026 - 31 Oct 2026</span>
             </div>
             <button
               onClick={() => openModal('vehicle')}
-              className="px-4 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer active:scale-95"
+              className="h-9 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-medium rounded-lg transition-colors flex items-center gap-2 cursor-pointer active:scale-[0.98]"
             >
-              <Plus className="w-4 h-4 text-white" />
-              Add Vehicle
+              <Plus className="w-4 h-4 text-white" strokeWidth={1.5} />
+              Add vehicle
             </button>
           </div>
         </div>
@@ -105,65 +173,65 @@ export function DashboardOverview() {
           due={docsDue}
         />
 
-      {/* KPI Cards Grid matching Design Spec #2 */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* KPI Cards Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Vehicles */}
-        <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Vehicles</span>
-            <div className="text-3xl font-black text-slate-900">{totalVehicles}</div>
-            <div className="text-[11px] font-semibold text-slate-500 flex items-center gap-2">
-              <span className="text-emerald-600 font-extrabold">{activeVehicles} Active</span>
-              <span>&bull;</span>
-              <span className="text-slate-400">{inactiveVehicles} Inactive</span>
+            <span className="text-xs font-medium text-[#737373]">Total vehicles</span>
+            <div className="text-[28px] leading-none font-medium text-[#171717] tabular-nums pt-1">{totalVehicles}</div>
+            <div className="text-xs text-[#525252] flex items-center gap-1.5 pt-1 tabular-nums">
+              <span className="text-[#16a34a] font-medium">{activeVehicles} active</span>
+              <span className="text-[#737373]">&bull;</span>
+              <span className="text-[#737373]">{inactiveVehicles} inactive</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
-            <Car className="w-6 h-6" />
+          <div className="w-9 h-9 rounded-lg bg-[#f4f4f5] text-[#525252] flex items-center justify-center">
+            <Car className="w-4 h-4" strokeWidth={1.5} />
           </div>
         </div>
 
         {/* Active Drivers */}
-        <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Drivers</span>
-            <div className="text-3xl font-black text-slate-900">{totalDrivers}</div>
-            <div className="text-[11px] font-semibold text-slate-500 flex items-center gap-2">
-              <span className="text-amber-600 font-extrabold">{unassignedDrivers} Unassigned</span>
+            <span className="text-xs font-medium text-[#737373]">Active drivers</span>
+            <div className="text-[28px] leading-none font-medium text-[#171717] tabular-nums pt-1">{totalDrivers}</div>
+            <div className="text-xs text-[#525252] flex items-center gap-1.5 pt-1 tabular-nums">
+              <span className="text-amber-700 font-medium">{unassignedDrivers} unassigned</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-            <Users className="w-6 h-6" />
+          <div className="w-9 h-9 rounded-lg bg-[#f4f4f5] text-[#525252] flex items-center justify-center">
+            <Users className="w-4 h-4" strokeWidth={1.5} />
           </div>
         </div>
 
         {/* Documents Due */}
-        <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Documents Due</span>
-            <div className="text-3xl font-black text-slate-900">{docsDue}</div>
-            <div className="text-[11px] font-semibold text-rose-600 flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-rose-500" />
-              <span>{docsOverdue} Overdue</span>
+            <span className="text-xs font-medium text-[#737373]">Documents due</span>
+            <div className="text-[28px] leading-none font-medium text-[#171717] tabular-nums pt-1">{docsDue}</div>
+            <div className="text-xs text-[#dc2626] flex items-center gap-1.5 pt-1 tabular-nums">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#dc2626]" />
+              <span>{docsOverdue} overdue</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <FileText className="w-6 h-6" />
+          <div className="w-9 h-9 rounded-lg bg-[#f4f4f5] text-[#525252] flex items-center justify-center">
+            <FileText className="w-4 h-4" strokeWidth={1.5} />
           </div>
         </div>
 
         {/* Maintenance Due */}
-        <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-between">
           <div className="space-y-1">
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Maintenance Due</span>
-            <div className="text-3xl font-black text-slate-900">{maintenanceDue}</div>
-            <div className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>{maintenanceOverdue} Overdue</span>
+            <span className="text-xs font-medium text-[#737373]">Maintenance due</span>
+            <div className="text-[28px] leading-none font-medium text-[#171717] tabular-nums pt-1">{maintenanceDue}</div>
+            <div className="text-xs text-[#525252] flex items-center gap-1.5 pt-1 tabular-nums">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a]" />
+              <span>{maintenanceOverdue} overdue</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
-            <Wrench className="w-6 h-6" />
+          <div className="w-9 h-9 rounded-lg bg-[#f4f4f5] text-[#525252] flex items-center justify-center">
+            <Wrench className="w-4 h-4" strokeWidth={1.5} />
           </div>
         </div>
       </div>
@@ -171,18 +239,18 @@ export function DashboardOverview() {
       {/* Middle Row: Vehicle Status Donut & Upcoming Reminders */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Vehicle Status Widget */}
-        <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-6">
+        <div className="bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-5">
           <div className="flex items-center justify-between">
-            <h3 className="font-extrabold text-slate-900 text-base">Vehicle Status</h3>
-            <span className="text-xs font-bold text-slate-400">Total: {totalVehicles}</span>
+            <h3 className="font-medium text-[#171717] text-sm">Vehicle status</h3>
+            <span className="text-xs font-mono text-[#737373] tabular-nums">Total: {totalVehicles}</span>
           </div>
 
-          <div className="flex items-center justify-center py-4 relative">
+          <div className="flex items-center justify-center py-3 relative">
             {/* Custom Donut Visual */}
-            <div className="relative w-40 h-40 flex items-center justify-center">
+            <div className="relative w-36 h-36 flex items-center justify-center">
               <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                 <path
-                  className="text-slate-100"
+                  className="text-[#f4f4f5]"
                   strokeWidth="4"
                   stroke="currentColor"
                   fill="none"
@@ -190,9 +258,9 @@ export function DashboardOverview() {
                 />
                 {totalVehicles > 0 && (
                   <path
-                    className="text-emerald-500"
+                    className="text-[#16a34a]"
                     strokeDasharray="100, 100"
-                    strokeWidth="4.5"
+                    strokeWidth="4"
                     strokeLinecap="round"
                     stroke="currentColor"
                     fill="none"
@@ -201,58 +269,58 @@ export function DashboardOverview() {
                 )}
               </svg>
               <div className="absolute flex flex-col items-center">
-                <span className="text-3xl font-black text-slate-900">{totalVehicles}</span>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total</span>
+                <span className="text-2xl font-medium text-[#171717] tabular-nums">{totalVehicles}</span>
+                <span className="text-xs text-[#737373]">Total</span>
               </div>
             </div>
           </div>
 
           {/* Breakdown Legend */}
-          <div className="space-y-2.5 text-xs font-semibold">
+          <div className="space-y-2 text-xs">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                <span className="text-slate-700">Active</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#16a34a]" />
+                <span className="text-[#525252]">Active</span>
               </div>
-              <div className="text-slate-900 font-bold">{activeVehicles} <span className="text-slate-400 font-normal">({totalVehicles > 0 ? 100 : 0}%)</span></div>
+              <div className="text-[#171717] font-medium tabular-nums">{activeVehicles} <span className="text-[#737373] font-normal">({totalVehicles > 0 ? 100 : 0}%)</span></div>
             </div>
 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-amber-500" />
-                <span className="text-slate-700">Under Maintenance</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                <span className="text-[#525252]">Under maintenance</span>
               </div>
-              <div className="text-slate-900 font-bold">0 <span className="text-slate-400 font-normal">(0%)</span></div>
+              <div className="text-[#171717] font-medium tabular-nums">0 <span className="text-[#737373] font-normal">(0%)</span></div>
             </div>
 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-slate-400" />
-                <span className="text-slate-700">Inactive</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-neutral-400" />
+                <span className="text-[#525252]">Inactive</span>
               </div>
-              <div className="text-slate-900 font-bold">0 <span className="text-slate-400 font-normal">(0%)</span></div>
+              <div className="text-[#171717] font-medium tabular-nums">0 <span className="text-[#737373] font-normal">(0%)</span></div>
             </div>
           </div>
         </div>
 
-        {/* Upcoming Reminders Widget matching Design Spec */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        {/* Upcoming Reminders Widget */}
+        <div className="lg:col-span-2 bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-4">
+          <div className="flex items-center justify-between border-b border-black/[0.08] pb-3">
             <div>
-              <h3 className="font-extrabold text-slate-900 text-base">Upcoming Reminders</h3>
-              <p className="text-xs text-slate-400">Critical document & service deadlines</p>
+              <h3 className="font-medium text-[#171717] text-sm">Upcoming reminders</h3>
+              <p className="text-xs text-[#737373]">Critical document &amp; service deadlines</p>
             </div>
-            <Link href="/reminders" className="text-xs font-bold text-blue-600 hover:underline">
-              View All
+            <Link href="/reminders" className="text-xs font-medium text-[#2563EB] hover:underline">
+              View all
             </Link>
           </div>
 
-          <div className="space-y-3">
+          <div className="max-h-[288px] overflow-y-auto pr-1 space-y-2.5">
             {documents.length === 0 && reminders.length === 0 ? (
-              <div className="py-12 text-center text-xs text-slate-400 space-y-1">
-                <Shield className="w-8 h-8 text-emerald-500 mx-auto opacity-80" />
-                <p className="font-bold text-slate-700 text-sm">No Pending Reminders</p>
-                <p className="text-[11px] text-slate-400">All fleet documents and maintenance schedules are up to date.</p>
+              <div className="py-12 text-center text-xs text-[#737373] space-y-1">
+                <Shield className="w-6 h-6 text-[#16a34a] mx-auto" strokeWidth={1.5} />
+                <p className="font-medium text-[#171717] text-sm">No pending reminders</p>
+                <p className="text-xs text-[#737373]">All fleet documents and maintenance schedules are up to date</p>
               </div>
             ) : (
               documents.map((doc) => {
@@ -263,40 +331,40 @@ export function DashboardOverview() {
                 return (
                   <div
                     key={doc.id}
-                    className={`flex items-center justify-between p-3.5 rounded-2xl border ${
+                    className={`flex items-center justify-between p-3 rounded-lg border ${
                       isExpired
-                        ? 'bg-rose-50/70 border-rose-100'
+                        ? 'bg-red-50/60 border-red-200/80'
                         : days <= 30
-                        ? 'bg-amber-50/70 border-amber-100'
-                        : 'bg-slate-50 border-slate-100'
+                        ? 'bg-amber-50/60 border-amber-200/80'
+                        : 'bg-[#fafafa] border-black/[0.08]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                           isExpired
-                            ? 'bg-rose-100 text-rose-600'
+                            ? 'bg-red-100/80 text-[#dc2626]'
                             : days <= 30
-                            ? 'bg-amber-100 text-amber-600'
-                            : 'bg-blue-100 text-blue-600'
+                            ? 'bg-amber-100/80 text-amber-700'
+                            : 'bg-[#f4f4f5] text-[#525252]'
                         }`}
                       >
-                        <Shield className="w-4.5 h-4.5" />
+                        <Shield className="w-4 h-4" strokeWidth={1.5} />
                       </div>
                       <div>
-                        <h4 className="text-xs font-bold text-slate-900">{doc.type} expires</h4>
+                        <h4 className="text-xs font-medium text-[#171717]">{doc.type} expires</h4>
                         <div className="flex items-center gap-2 mt-1">
                           {veh && <LicensePlate number={veh.registrationNumber} size="sm" />}
-                          <span className="text-[11px] text-slate-500 font-semibold">&bull; {veh ? veh.name : doc.type}</span>
+                          <span className="text-xs text-[#525252]">&bull; {veh ? veh.name : doc.type}</span>
                         </div>
                       </div>
                     </div>
                     <span
-                      className={`px-3 py-1 text-white rounded-full text-xs font-bold shadow-xs ${
-                        isExpired ? 'bg-rose-600' : 'bg-amber-500'
+                      className={`px-2 py-0.5 rounded-md text-xs font-medium tabular-nums ${
+                        isExpired ? 'bg-[#dc2626] text-white' : 'bg-amber-100 text-amber-800 border border-amber-200/80'
                       }`}
                     >
-                      {isExpired ? 'EXPIRED' : `${days} days`}
+                      {isExpired ? 'Expired' : `${days} days`}
                     </span>
                   </div>
                 );
@@ -309,98 +377,102 @@ export function DashboardOverview() {
       {/* Bottom Row: Monthly Expenses Chart & Recent Activities Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Monthly Expenses Chart Container */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="lg:col-span-2 bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-4">
+          <div className="flex items-center justify-between border-b border-black/[0.08] pb-3">
             <div>
-              <h3 className="font-extrabold text-slate-900 text-base">Monthly Expenses</h3>
-              <p className="text-xs text-slate-400">Total YTD: <strong className="text-slate-800">{formatCurrency(totalExpenseSum, settings.currency)}</strong></p>
+              <h3 className="font-medium text-[#171717] text-sm">Monthly expenses</h3>
+              <p className="text-xs text-[#737373] tabular-nums">Total YTD: <span className="font-medium text-[#171717]">{formatCurrency(totalExpenseSum, settings.currency)}</span></p>
             </div>
-            <Link href="/expenses" className="text-xs font-bold text-blue-600 hover:underline">
-              View Report
+            <Link href="/expenses" className="text-xs font-medium text-[#2563EB] hover:underline">
+              View report
             </Link>
           </div>
 
           {/* Bar Chart Visual */}
-          <div className="h-56 flex items-end justify-between gap-2 pt-8 px-2">
-            {[
-              { month: 'Jan', amount: 45000, height: '35%' },
-              { month: 'Feb', amount: 62000, height: '50%' },
-              { month: 'Mar', amount: 78000, height: '60%' },
-              { month: 'Apr', amount: 51000, height: '40%' },
-              { month: 'May', amount: 89000, height: '70%' },
-              { month: 'Jun', amount: 110000, height: '85%' },
-              { month: 'Jul', amount: 64000, height: '52%' },
-              { month: 'Aug', amount: 72000, height: '58%' },
-              { month: 'Sep', amount: 95000, height: '75%' },
-              { month: 'Oct', amount: 125000, height: '95%' },
-            ].map((bar, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center gap-2 group">
-                <div className="w-full bg-slate-100 rounded-t-lg h-44 relative flex items-end justify-center overflow-hidden">
-                  <div
-                    style={{ height: bar.height }}
-                    className="w-full bg-blue-600 group-hover:bg-blue-500 transition-all duration-300 rounded-t-lg"
-                  />
+          <div className="h-56 flex items-end justify-between gap-2 pt-8 px-2 border-b border-black/[0.06]">
+            {monthlyTotals.map((bar) => {
+              const heightPct =
+                maxMonthlyExpense > 0 && bar.amount > 0
+                  ? `${Math.max(8, Math.round((bar.amount / maxMonthlyExpense) * 100))}%`
+                  : '0%';
+              const isCurrent = bar.idx === latestActiveMonthIdx;
+
+              return (
+                <div
+                  key={bar.month}
+                  className="flex-1 flex flex-col items-center gap-2 group"
+                  title={`${bar.month} ${targetYear}: ${formatCurrency(bar.amount, settings.currency)}`}
+                >
+                  <div className="w-full h-44 relative flex items-end justify-center">
+                    {bar.amount > 0 ? (
+                      <div
+                        style={{ height: heightPct }}
+                        className={`w-full rounded-t-md transition-colors ${
+                          isCurrent
+                            ? 'bg-[#2563EB] group-hover:bg-[#1D4ED8]'
+                            : 'bg-neutral-200 group-hover:bg-neutral-300'
+                        }`}
+                      />
+                    ) : (
+                      <div className="w-full h-0.5 bg-neutral-100 rounded" />
+                    )}
+                  </div>
+                  <span className={`text-xs font-mono ${isCurrent ? 'text-[#171717] font-medium' : 'text-[#737373]'}`}>
+                    {bar.month}
+                  </span>
                 </div>
-                <span className="text-[11px] font-bold text-slate-500">{bar.month}</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
         {/* Recent Activities Widget */}
-        <div className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 className="font-extrabold text-slate-900 text-base">Recent Activities</h3>
-            <Link href="/services" className="text-xs font-bold text-blue-600 hover:underline">
-              View All
+        <div className="bg-white p-5 rounded-xl border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-4">
+          <div className="flex items-center justify-between border-b border-black/[0.08] pb-3">
+            <h3 className="font-medium text-[#171717] text-sm">Recent activities</h3>
+            <Link href="/services" className="text-xs font-medium text-[#2563EB] hover:underline">
+              View all
             </Link>
           </div>
 
-          <div className="space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
-                <Wrench className="w-4 h-4" />
-              </div>
-              <div className="flex-1">
-                <h5 className="text-xs font-bold text-slate-900">Maintenance record added</h5>
-                <p className="text-[11px] text-slate-500">MH12AB1234 &bull; Tata Ace</p>
-                <span className="text-[10px] text-slate-400 font-semibold mt-0.5 block">2 hours ago</span>
-              </div>
+          {recentActivities.length === 0 ? (
+            <div className="py-10 text-center text-xs text-[#737373]">
+              No recorded activities yet
             </div>
+          ) : (
+            <div className="space-y-4">
+              {recentActivities.map((act) => {
+                const Icon =
+                  act.kind === 'service'
+                    ? Wrench
+                    : act.kind === 'expense'
+                    ? Receipt
+                    : act.kind === 'document'
+                    ? FileText
+                    : UserPlus;
+                const formattedDate = Number.isNaN(new Date(act.date).getTime())
+                  ? act.date
+                  : new Date(act.date).toLocaleDateString('en-IN', {
+                      day: '2-digit',
+                      month: 'short',
+                      year: 'numeric',
+                    });
 
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
-                <Receipt className="w-4 h-4" />
-              </div>
-              <div className="flex-1">
-                <h5 className="text-xs font-bold text-slate-900">Expense added - Fuel</h5>
-                <p className="text-[11px] text-slate-500">MH12CD5678 &bull; ₹4,500</p>
-                <span className="text-[10px] text-slate-400 font-semibold mt-0.5 block">5 hours ago</span>
-              </div>
+                return (
+                  <div key={act.id} className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#f4f4f5] text-[#525252] flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4" strokeWidth={1.5} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h5 className="text-xs font-medium text-[#171717] truncate">{act.title}</h5>
+                      <p className="text-xs text-[#525252] truncate tabular-nums">{act.detail}</p>
+                      <span className="text-[11px] text-[#737373] mt-0.5 block tabular-nums">{formattedDate}</span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                <FileText className="w-4 h-4" />
-              </div>
-              <div className="flex-1">
-                <h5 className="text-xs font-bold text-slate-900">Document uploaded - Insurance</h5>
-                <p className="text-[11px] text-slate-500">MH12EF9012 &bull; HDFC ERGO</p>
-                <span className="text-[10px] text-slate-400 font-semibold mt-0.5 block">1 day ago</span>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
-                <UserPlus className="w-4 h-4" />
-              </div>
-              <div className="flex-1">
-                <h5 className="text-xs font-bold text-slate-900">New driver added</h5>
-                <p className="text-[11px] text-slate-500">Suresh Patil &bull; Commercial License</p>
-                <span className="text-[10px] text-slate-400 font-semibold mt-0.5 block">1 day ago</span>
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

@@ -21,11 +21,12 @@ import {
   CheckCircle2,
   AlertTriangle,
   Fuel,
-  ShieldCheck
+  ShieldCheck,
 } from 'lucide-react';
 
 export function VehicleList() {
-  const { vehicles, documents, expenses, deleteVehicle, openModal, settings } = useGarage();
+  const { vehicles, documents, expenses, deleteVehicle, openModal, settings } =
+    useGarage();
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [searchFilter, setSearchFilter] = useState('');
@@ -33,7 +34,9 @@ export function VehicleList() {
   const [fuelFilter, setFuelFilter] = useState<string>('All');
 
   const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null);
-  const [deletingVehicleId, setDeletingVehicleId] = useState<string | null>(null);
+  const [deletingVehicleId, setDeletingVehicleId] = useState<string | null>(
+    null,
+  );
 
   const filteredVehicles = vehicles.filter((v) => {
     const matchesSearch =
@@ -58,17 +61,20 @@ export function VehicleList() {
   return (
     <div className="space-y-6">
       {/* Top Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200/80 shadow-xs">
         <div>
-          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Vehicle Fleet Management</h2>
+          <h2 className="text-2xl font-medium text-slate-900 ">
+            Vehicle Fleet Management
+          </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Manage your personal cars, motorcycles, scooters, and registration details
+            Manage your personal cars, motorcycles, scooters, and registration
+            details
           </p>
         </div>
 
         <button
           onClick={() => openModal('vehicle')}
-          className="px-5 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-extrabold rounded-2xl shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 self-start sm:self-auto hover:scale-[1.02] active:scale-95 border border-blue-400/30"
+          className="px-5 py-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium rounded-2xl transition-colors flex items-center justify-center gap-2 self-start sm:self-auto active:scale-[0.98] border border-blue-400/30"
         >
           <Plus className="w-4 h-4 text-white" />
           Add New Vehicle
@@ -84,7 +90,7 @@ export function VehicleList() {
             placeholder="Search vehicle name, registration number, brand, model..."
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200/80 rounded-xl text-xs font-medium focus:outline-none focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 focus:bg-white transition-all"
+            className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200/80 rounded-xl text-xs font-medium focus:outline-none focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 focus:bg-white transition-colors"
           />
         </div>
 
@@ -123,7 +129,7 @@ export function VehicleList() {
           <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`p-1.5 rounded-lg text-xs font-bold transition-colors ${
                 viewMode === 'grid'
                   ? 'bg-white text-blue-600 shadow-xs'
                   : 'text-slate-500 hover:text-slate-900'
@@ -134,7 +140,7 @@ export function VehicleList() {
             </button>
             <button
               onClick={() => setViewMode('list')}
-              className={`p-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`p-1.5 rounded-lg text-xs font-bold transition-colors ${
                 viewMode === 'list'
                   ? 'bg-white text-blue-600 shadow-xs'
                   : 'text-slate-500 hover:text-slate-900'
@@ -149,13 +155,16 @@ export function VehicleList() {
 
       {/* Grid or List View */}
       {filteredVehicles.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-slate-200/80 p-12 text-center flex flex-col items-center justify-center">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-12 text-center flex flex-col items-center justify-center">
           <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
             <Car className="w-8 h-8" />
           </div>
-          <h3 className="font-extrabold text-slate-900 text-lg">No vehicles found</h3>
+          <h3 className="font-medium text-slate-900 text-lg">
+            No vehicles found
+          </h3>
           <p className="text-xs text-slate-500 max-w-sm mt-1 mb-6">
-            There are no vehicles matching your filter criteria. Add your first vehicle to get started.
+            There are no vehicles matching your filter criteria. Add your first
+            vehicle to get started.
           </p>
           <button
             onClick={() => openModal('vehicle')}
@@ -168,16 +177,22 @@ export function VehicleList() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredVehicles.map((vehicle) => {
             const vDocs = documents.filter((d) => d.vehicleId === vehicle.id);
-            const vExpenses = expenses.filter((e) => e.vehicleId === vehicle.id);
+            const vExpenses = expenses.filter(
+              (e) => e.vehicleId === vehicle.id,
+            );
             const totalSpent = vExpenses.reduce((sum, e) => sum + e.amount, 0);
 
-            const hasExpired = vDocs.some((d) => getExpiryStatus(d.expiryDate) === 'expired');
-            const hasExpiring = vDocs.some((d) => getExpiryStatus(d.expiryDate) === 'expiring_soon');
+            const hasExpired = vDocs.some(
+              (d) => getExpiryStatus(d.expiryDate) === 'expired',
+            );
+            const hasExpiring = vDocs.some(
+              (d) => getExpiryStatus(d.expiryDate) === 'expiring_soon',
+            );
 
             return (
               <div
                 key={vehicle.id}
-                className="bg-white rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                className="bg-white rounded-xl border border-slate-200/80 shadow-xs hover:shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-300 flex flex-col justify-between overflow-hidden group"
               >
                 <div className="h-44 relative bg-slate-900 overflow-hidden">
                   <img
@@ -186,22 +201,24 @@ export function VehicleList() {
                       'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80'
                     }
                     alt={vehicle.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                    className="w-full h-full object-cover group- transition-transform duration-500 opacity-90"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
 
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-slate-900/80 text-white backdrop-blur-md border border-white/20">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase bg-slate-900/80 text-white backdrop-blur-md border border-white/20">
                         {vehicle.type} &bull; {vehicle.fuelType}
                       </span>
                       {vehicle.isParivahanVerified !== false ? (
-                        <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-600/90 text-white backdrop-blur-md border border-emerald-400/40 flex items-center gap-1 shadow-xs">
-                          <ShieldCheck className="w-3 h-3 text-white" /> mParivahan Verified
+                        <span className="px-2.5 py-1 rounded-full text-[9px] font-semibold uppercase bg-emerald-600/90 text-white backdrop-blur-md border border-emerald-400/40 flex items-center gap-1 shadow-xs">
+                          <ShieldCheck className="w-3 h-3 text-white" />{' '}
+                          mParivahan Verified
                         </span>
                       ) : (
-                        <span className="px-2.5 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-rose-600/90 text-white backdrop-blur-md border border-rose-400/40 flex items-center gap-1 shadow-xs">
-                          <AlertTriangle className="w-3 h-3 text-white" /> Not Verified
+                        <span className="px-2.5 py-1 rounded-full text-[9px] font-semibold uppercase bg-rose-600/90 text-white backdrop-blur-md border border-rose-400/40 flex items-center gap-1 shadow-xs">
+                          <AlertTriangle className="w-3 h-3 text-white" /> Not
+                          Verified
                         </span>
                       )}
                     </div>
@@ -225,7 +242,7 @@ export function VehicleList() {
 
                   <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
                     <div>
-                      <h3 className="font-extrabold text-white text-base tracking-tight leading-tight truncate">
+                      <h3 className="font-medium text-white text-base leading-tight truncate">
                         {vehicle.name}
                       </h3>
                       <p className="text-[11px] text-slate-300 font-medium">
@@ -233,22 +250,30 @@ export function VehicleList() {
                       </p>
                     </div>
 
-                    <LicensePlate number={vehicle.registrationNumber} size="sm" isCommercial={vehicle.type === 'Bus'} />
+                    <LicensePlate
+                      number={vehicle.registrationNumber}
+                      size="sm"
+                      isCommercial={vehicle.type === 'Bus'}
+                    />
                   </div>
                 </div>
 
                 <div className="p-4 space-y-3">
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Odometer</span>
-                      <span className="font-extrabold text-slate-900 text-sm mt-0.5 block">
+                      <span className="text-slate-400 block text-[10px] uppercase font-bold">
+                        Odometer
+                      </span>
+                      <span className="font-medium text-slate-900 text-sm mt-0.5 block">
                         {vehicle.odometer.toLocaleString()} KM
                       </span>
                     </div>
 
                     <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                      <span className="text-slate-400 block text-[10px] uppercase font-bold">Expenses</span>
-                      <span className="font-extrabold text-slate-900 text-sm mt-0.5 block">
+                      <span className="text-slate-400 block text-[10px] uppercase font-bold">
+                        Expenses
+                      </span>
+                      <span className="font-medium text-slate-900 text-sm mt-0.5 block">
                         {formatCurrency(totalSpent, settings.currency)}
                       </span>
                     </div>
@@ -256,22 +281,22 @@ export function VehicleList() {
 
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
                     {hasExpired ? (
-                      <span className="text-[11px] font-extrabold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+                      <span className="text-[11px] font-medium text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
                         Action Required (Expired)
                       </span>
                     ) : hasExpiring ? (
-                      <span className="text-[11px] font-extrabold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                      <span className="text-[11px] font-medium text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                         Expiring Soon
                       </span>
                     ) : (
-                      <span className="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                      <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                         Locker Valid
                       </span>
                     )}
 
                     <Link
                       href={`/vehicles/${vehicle.id}`}
-                      className="px-3 py-1.5 text-xs font-extrabold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors flex items-center gap-1"
+                      className="px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-colors flex items-center gap-1"
                     >
                       Inspect <ChevronRight className="w-4 h-4" />
                     </Link>
@@ -282,11 +307,11 @@ export function VehicleList() {
           })}
         </div>
       ) : (
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/80 text-slate-400 font-extrabold uppercase text-[10px]">
+                <tr className="border-b border-slate-200 bg-slate-50/80 text-slate-400 font-medium uppercase text-[10px]">
                   <th className="py-3.5 px-4">Vehicle</th>
                   <th className="py-3.5 px-4">Registration Tag</th>
                   <th className="py-3.5 px-4">mParivahan Status</th>
@@ -299,33 +324,48 @@ export function VehicleList() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredVehicles.map((vehicle) => {
-                  const vDocs = documents.filter((d) => d.vehicleId === vehicle.id);
-                  const hasExpired = vDocs.some((d) => getExpiryStatus(d.expiryDate) === 'expired');
+                  const vDocs = documents.filter(
+                    (d) => d.vehicleId === vehicle.id,
+                  );
+                  const hasExpired = vDocs.some(
+                    (d) => getExpiryStatus(d.expiryDate) === 'expired',
+                  );
 
                   return (
-                    <tr key={vehicle.id} className="hover:bg-slate-50/80 transition-colors">
+                    <tr
+                      key={vehicle.id}
+                      className="hover:bg-slate-50/80 transition-colors"
+                    >
                       <td className="py-4 px-4 font-bold text-slate-900 flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
                           <Car className="w-4.5 h-4.5" />
                         </div>
                         <div>
-                          <div className="font-extrabold text-slate-900">{vehicle.name}</div>
+                          <div className="font-medium text-slate-900">
+                            {vehicle.name}
+                          </div>
                           <div className="text-[11px] font-medium text-slate-400">
                             {vehicle.brand} {vehicle.model}
                           </div>
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <LicensePlate number={vehicle.registrationNumber} size="sm" isCommercial={vehicle.type === 'Bus'} />
+                        <LicensePlate
+                          number={vehicle.registrationNumber}
+                          size="sm"
+                          isCommercial={vehicle.type === 'Bus'}
+                        />
                       </td>
                       <td className="py-4 px-4">
                         {vehicle.isParivahanVerified !== false ? (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 w-fit">
-                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Verified
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1 w-fit">
+                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />{' '}
+                            Verified
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1 w-fit">
-                            <AlertTriangle className="w-3.5 h-3.5 text-rose-600" /> Not Verified
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1 w-fit">
+                            <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />{' '}
+                            Not Verified
                           </span>
                         )}
                       </td>
@@ -334,10 +374,12 @@ export function VehicleList() {
                           {vehicle.type} &bull; {vehicle.fuelType}
                         </span>
                       </td>
-                      <td className="py-4 px-4 font-extrabold text-slate-900">
+                      <td className="py-4 px-4 font-medium text-slate-900">
                         {vehicle.odometer.toLocaleString()} KM
                       </td>
-                      <td className="py-4 px-4 text-slate-600 font-medium">{vehicle.year}</td>
+                      <td className="py-4 px-4 text-slate-600 font-medium">
+                        {vehicle.year}
+                      </td>
                       <td className="py-4 px-4">
                         {hasExpired ? (
                           <span className="text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">

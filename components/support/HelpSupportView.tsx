@@ -1,7 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { HelpCircle, BookOpen, ShieldCheck, Mail, Phone, ExternalLink, Car, Search } from 'lucide-react';
+import {
+  HelpCircle,
+  BookOpen,
+  ShieldCheck,
+  Mail,
+  Phone,
+  ExternalLink,
+  Car,
+  Search,
+} from 'lucide-react';
 
 export function HelpSupportView() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -26,26 +35,30 @@ export function HelpSupportView() {
       title: 'Updating odometer mileage readings',
       category: 'Maintenance',
       desc: 'Keep odometer readings updated to receive accurate periodic oil change and tire rotation recommendations.',
-    }
+    },
   ];
 
-  const filteredGuides = guides.filter(g =>
-    g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    g.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    g.desc.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredGuides = guides.filter(
+    (g) =>
+      g.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      g.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      g.desc.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-[#0B132B] to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div className="bg-[#141415] text-white rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] relative overflow-hidden">
         <div className="relative z-10 max-w-xl">
           <span className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold border border-blue-400/30">
             WebRajya Customer Care
           </span>
-          <h2 className="text-2xl font-extrabold tracking-tight mt-2">Help & Support Knowledgebase</h2>
+          <h2 className="text-2xl font-medium mt-2">
+            Help & Support Knowledgebase
+          </h2>
           <p className="text-xs text-slate-300 mt-1">
-            Find quick answers to common vehicle documentation, maintenance tracking, and subscription questions.
+            Find quick answers to common vehicle documentation, maintenance
+            tracking, and subscription questions.
           </p>
 
           <div className="mt-5 relative">
@@ -64,12 +77,19 @@ export function HelpSupportView() {
       {/* Guide Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filteredGuides.map((guide, idx) => (
-          <div key={idx} className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:shadow-md transition-all">
+          <div
+            key={idx}
+            className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs hover:shadow-md transition-colors"
+          >
             <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 uppercase">
               {guide.category}
             </span>
-            <h4 className="font-bold text-slate-900 text-sm mt-2">{guide.title}</h4>
-            <p className="text-xs text-slate-500 mt-1 leading-relaxed">{guide.desc}</p>
+            <h4 className="font-bold text-slate-900 text-sm mt-2">
+              {guide.title}
+            </h4>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              {guide.desc}
+            </p>
           </div>
         ))}
       </div>
@@ -81,8 +101,12 @@ export function HelpSupportView() {
             <Mail className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-bold text-slate-900 text-sm">Need direct assistance from WebRajya?</h4>
-            <p className="text-xs text-slate-500 mt-0.5">Our automotive technical team is available 24/7 for support.</p>
+            <h4 className="font-bold text-slate-900 text-sm">
+              Need direct assistance from WebRajya?
+            </h4>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Our automotive technical team is available 24/7 for support.
+            </p>
           </div>
         </div>
 

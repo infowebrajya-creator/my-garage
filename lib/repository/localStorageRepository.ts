@@ -34,11 +34,8 @@ export class LocalStorageRepository implements IGarageRepository {
     if (typeof window === 'undefined') return defaultValue;
     try {
       const item = localStorage.getItem(key);
-      if (!item) return defaultValue;
+      if (item === null) return defaultValue;
       const parsed = JSON.parse(item);
-      if (Array.isArray(parsed) && parsed.length === 0 && Array.isArray(defaultValue) && defaultValue.length > 0) {
-        return defaultValue;
-      }
       return parsed ?? defaultValue;
     } catch (error) {
       console.error(`[MyGarage Storage Error] Failed to read ${key} from localStorage:`, error);

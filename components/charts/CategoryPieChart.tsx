@@ -21,14 +21,20 @@ const CATEGORY_COLORS: Record<ExpenseCategory, { bg: string; fill: string }> = {
   Other: { bg: 'bg-slate-400', fill: '#94A3B8' },
 };
 
-export function CategoryPieChart({ expenses, currency = 'INR' }: CategoryPieChartProps) {
+export function CategoryPieChart({
+  expenses,
+  currency = 'INR',
+}: CategoryPieChartProps) {
   const totalSpent = expenses.reduce((sum, e) => sum + e.amount, 0);
 
   // Group by category
-  const categoryTotals = expenses.reduce((acc, exp) => {
-    acc[exp.category] = (acc[exp.category] || 0) + exp.amount;
-    return acc;
-  }, {} as Record<ExpenseCategory, number>);
+  const categoryTotals = expenses.reduce(
+    (acc, exp) => {
+      acc[exp.category] = (acc[exp.category] || 0) + exp.amount;
+      return acc;
+    },
+    {} as Record<ExpenseCategory, number>,
+  );
 
   const categoryList = (Object.keys(categoryTotals) as ExpenseCategory[])
     .map((cat) => ({
@@ -53,13 +59,18 @@ export function CategoryPieChart({ expenses, currency = 'INR' }: CategoryPieChar
         ) : (
           <div className="space-y-3 mt-2">
             {categoryList.slice(0, 5).map((item) => {
-              const colors = CATEGORY_COLORS[item.category] || CATEGORY_COLORS.Other;
+              const colors =
+                CATEGORY_COLORS[item.category] || CATEGORY_COLORS.Other;
               return (
                 <div key={item.category} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
-                      <span className={`w-2.5 h-2.5 rounded-full ${colors.bg}`} />
-                      <span className="font-medium text-slate-700">{item.category}</span>
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full ${colors.bg}`}
+                      />
+                      <span className="font-medium text-slate-700">
+                        {item.category}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-slate-900">
@@ -74,7 +85,7 @@ export function CategoryPieChart({ expenses, currency = 'INR' }: CategoryPieChar
                   {/* Progress bar */}
                   <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className={`h-full ${colors.bg} rounded-full transition-all duration-500`}
+                      className={`h-full ${colors.bg} rounded-full transition-colors duration-500`}
                       style={{ width: `${Math.max(item.percentage, 3)}%` }}
                     />
                   </div>
@@ -87,7 +98,9 @@ export function CategoryPieChart({ expenses, currency = 'INR' }: CategoryPieChar
 
       <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
         <span>Total Expenses Logged</span>
-        <span className="font-bold text-slate-900 text-sm">{formatCurrency(totalSpent, currency)}</span>
+        <span className="font-bold text-slate-900 text-sm">
+          {formatCurrency(totalSpent, currency)}
+        </span>
       </div>
     </div>
   );

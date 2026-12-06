@@ -20,7 +20,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const { activeModal, closeModal, modalPresetVehicleId } = useGarage();
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#FAF8F5] font-sans text-slate-900">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#fafafa] font-sans text-[#171717]">
       {/* Desktop Fixed Sidebar */}
       <div className="hidden md:block h-full shrink-0 z-40">
         <Sidebar />
@@ -51,16 +51,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           {children}
 
           {/* WebRajya My Garage Footer */}
-          <footer className="pt-8 pb-4 text-center border-t border-slate-200/60 mt-12 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <footer className="pt-8 pb-4 text-center border-t border-black/[0.08] mt-12 text-xs text-[#737373] flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
-              <span className="font-bold text-slate-800">WebRajya My Garage</span> &copy; {new Date().getFullYear()} Vehicle, Document & Reminders Management System.
+              <span className="font-medium text-[#171717]">WebRajya My Garage</span> &copy; {new Date().getFullYear()} Vehicle, document &amp; reminders management
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 text-slate-500 font-medium text-[11px]">
-              <span className="hover:text-slate-800 cursor-pointer">RTO Compliance</span>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-[#737373] text-xs">
+              <span className="hover:text-[#171717] cursor-pointer transition-colors">RTO compliance</span>
               <span>&bull;</span>
-              <span className="hover:text-slate-800 cursor-pointer">ISO 9001 Audit Log</span>
+              <span className="hover:text-[#171717] cursor-pointer transition-colors">Audit log</span>
               <span>&bull;</span>
-              <span className="hover:text-slate-800 cursor-pointer">System Support</span>
+              <span className="hover:text-[#171717] cursor-pointer transition-colors">System support</span>
             </div>
           </footer>
         </main>

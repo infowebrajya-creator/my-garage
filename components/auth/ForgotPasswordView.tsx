@@ -13,12 +13,16 @@ export function ForgotPasswordView() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
-    showToast('info', 'Password Reset Request', `Mock password reset link sent to ${email}`);
+    showToast(
+      'info',
+      'Password Reset Request',
+      `Mock password reset link sent to ${email}`,
+    );
   };
 
   return (
     <div className="min-h-screen w-screen flex items-center justify-center bg-slate-50 p-6">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200 p-8 shadow-xl space-y-6">
+      <div className="w-full max-w-md bg-white rounded-xl border border-slate-200 p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-6">
         <Link
           href="/auth/login"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900"
@@ -33,7 +37,9 @@ export function ForgotPasswordView() {
             className="w-12 h-12 object-contain shrink-0"
           />
           <div>
-            <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">Reset Password</h2>
+            <h2 className="text-xl font-medium text-slate-900 ">
+              Reset Password
+            </h2>
             <p className="text-xs text-slate-500">
               WebRajya My Garage Account Recovery
             </p>
@@ -43,9 +49,12 @@ export function ForgotPasswordView() {
         {submitted ? (
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center space-y-3">
             <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-            <h4 className="font-bold text-slate-900 text-sm">Reset link dispatched</h4>
+            <h4 className="font-bold text-slate-900 text-sm">
+              Reset link dispatched
+            </h4>
             <p className="text-xs text-slate-600">
-              We sent a mock reset link to <strong className="text-slate-900">{email}</strong>.
+              We sent a mock reset link to{' '}
+              <strong className="text-slate-900">{email}</strong>.
             </p>
           </div>
         ) : (
@@ -69,7 +78,7 @@ export function ForgotPasswordView() {
 
             <button
               type="submit"
-              className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md transition-all"
+              className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md transition-colors"
             >
               Send Reset Instructions
             </button>

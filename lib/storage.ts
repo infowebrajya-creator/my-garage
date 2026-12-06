@@ -26,14 +26,25 @@ const getStoredData = <T>(key: string, initialData: T[]): T[] => {
   if (typeof window === 'undefined') return initialData;
   try {
     const item = localStorage.getItem(key);
-    if (!item) return initialData;
+    if (item === null) return initialData;
     const parsed = JSON.parse(item);
-    if (Array.isArray(parsed) && parsed.length > 0) {
+    if (Array.isArray(parsed)) {
       return parsed;
     }
     return initialData;
   } catch {
     return initialData;
+  }
+};
+
+const safeSetItem = (key: string, value: unknown): boolean => {
+  if (typeof window === 'undefined') return false;
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.error(`[MyGarage Storage Error] Failed to persist ${key}:`, error);
+    return false;
   }
 };
 
@@ -44,31 +55,31 @@ const getStoredData = <T>(key: string, initialData: T[]): T[] => {
 export const StorageService = {
   getVehicles: (): Vehicle[] => getStoredData('nandan_vehicles_v1', INITIAL_VEHICLES),
   saveVehicles: (vehicles: Vehicle[]): void => {
-    if (typeof window !== 'undefined') localStorage.setItem('nandan_vehicles_v1', JSON.stringify(vehicles));
+    safeSetItem('nandan_vehicles_v1', vehicles);
     garageRepository.saveVehicles(vehicles);
   },
 
   getDocuments: (): DocumentRecord[] => getStoredData('nandan_documents_v1', INITIAL_DOCUMENTS),
   saveDocuments: (docs: DocumentRecord[]): void => {
-    if (typeof window !== 'undefined') localStorage.setItem('nandan_documents_v1', JSON.stringify(docs));
+    safeSetItem('nandan_documents_v1', docs);
     garageRepository.saveDocuments(docs);
   },
 
   getServices: (): ServiceRecord[] => getStoredData('nandan_services_v1', INITIAL_SERVICES),
   saveServices: (services: ServiceRecord[]): void => {
-    if (typeof window !== 'undefined') localStorage.setItem('nandan_services_v1', JSON.stringify(services));
+    safeSetItem('nandan_services_v1', services);
     garageRepository.saveServices(services);
   },
 
   getExpenses: (): Expense[] => getStoredData('nandan_expenses_v1', INITIAL_EXPENSES),
   saveExpenses: (expenses: Expense[]): void => {
-    if (typeof window !== 'undefined') localStorage.setItem('nandan_expenses_v1', JSON.stringify(expenses));
+    safeSetItem('nandan_expenses_v1', expenses);
     garageRepository.saveExpenses(expenses);
   },
 
   getReminders: (): Reminder[] => getStoredData('nandan_reminders_v1', INITIAL_REMINDERS),
   saveReminders: (reminders: Reminder[]): void => {
-    if (typeof window !== 'undefined') localStorage.setItem('nandan_reminders_v1', JSON.stringify(reminders));
+    safeSetItem('nandan_reminders_v1', reminders);
     garageRepository.saveReminders(reminders);
   },
 
@@ -84,29 +95,23 @@ export const StorageService = {
     return INITIAL_USER_SETTINGS;
   },
   saveSettings: (settings: UserSettings): void => {
-    if (typeof window !== 'undefined') localStorage.setItem('nandan_settings_v1', JSON.stringify(settings));
+    safeSetItem('nandan_settings_v1', settings);
     garageRepository.saveSettings(settings);
   },
 
   getDrivers: (): Driver[] => getStoredData('nandan_drivers_v1', INITIAL_DRIVERS),
   saveDrivers: (drivers: Driver[]): void => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('nandan_drivers_v1', JSON.stringify(drivers));
-    }
+    safeSetItem('nandan_drivers_v1', drivers);
   },
 
   getTrips: (): TripRecord[] => getStoredData('nandan_trips_v1', INITIAL_TRIPS),
   saveTrips: (trips: TripRecord[]): void => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('nandan_trips_v1', JSON.stringify(trips));
-    }
+    safeSetItem('nandan_trips_v1', trips);
   },
 
   getChallans: (): ChallanRecord[] => getStoredData('nandan_challans_v1', INITIAL_CHALLANS),
   saveChallans: (challans: ChallanRecord[]): void => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('nandan_challans_v1', JSON.stringify(challans));
-    }
+    safeSetItem('nandan_challans_v1', challans);
   },
 
   resetAll: (): void => {

@@ -29,134 +29,125 @@ export function LoginView() {
   };
 
   return (
-    <div className="min-h-screen w-screen flex bg-slate-100 text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
-      {/* Left Panel - Hero Showcase matching Design Spec */}
-      <div className="hidden lg:flex lg:w-1/2 bg-slate-900 text-white flex-col justify-between p-12 relative overflow-hidden">
+    <div className="min-h-screen w-screen flex bg-[#fafafa] text-[#171717] font-sans selection:bg-[#2563EB] selection:text-white">
+      {/* Left Panel - Product Showcase */}
+      <div className="hidden lg:flex lg:w-1/2 bg-[#141415] text-[#ededed] flex-col justify-between p-12 relative overflow-hidden">
         {/* Top Header Logo */}
-        <div className="relative z-10 flex items-center gap-3.5">
+        <div className="relative z-10 flex items-center gap-3">
           <img
             src="/images/webrajya_logo_badge.png"
             alt="WebRajya My Garage Logo"
-            className="w-14 h-14 object-contain drop-shadow-lg shrink-0"
+            className="w-11 h-11 object-contain shrink-0"
           />
           <div>
-            <h1 className="font-extrabold text-2xl tracking-tight text-white flex items-center gap-2">
-              WebRajya
-              <span className="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-[10px] uppercase font-bold border border-blue-400/30">
-                My Garage
-              </span>
+            <h1 className="font-semibold text-lg text-[#ededed]">
+              WebRajya My Garage
             </h1>
-            <p className="text-xs text-slate-400 font-medium tracking-wide">
-              Vehicle &bull; Documents &bull; Reminders &bull; Fleet Management
+            <p className="text-xs text-[#a1a1a6]">
+              Vehicle, document &amp; fleet management
             </p>
           </div>
         </div>
 
         {/* Feature List */}
         <div className="relative z-10 max-w-lg space-y-6 my-auto py-8">
-          <h2 className="text-3xl font-extrabold tracking-tight text-white leading-tight">
-            Streamline your fleet operations, documents & driver telemetry in one place.
+          <h2 className="text-3xl font-medium text-[#ededed] leading-tight">
+            Manage fleet operations, RTO documents, and driver duties in one ledger.
           </h2>
 
-          <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-3.5 bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60 backdrop-blur-md">
-              <div className="w-9 h-9 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
-                <Car className="w-5 h-5" />
+          <div className="space-y-3 pt-2">
+            <div className="flex items-center gap-3.5 bg-[#19191b] p-3.5 rounded-xl border border-white/[0.08]">
+              <div className="w-9 h-9 rounded-lg bg-[#232325] flex items-center justify-center text-[#a1a1a6] shrink-0">
+                <Car className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Manage your vehicles</h4>
-                <p className="text-xs text-slate-400">Track trucks, buses, cars & bikes with real-time status</p>
+                <h4 className="text-sm font-medium text-[#ededed]">Manage vehicles</h4>
+                <p className="text-xs text-[#a1a1a6]">Track trucks, buses, cars, and bikes with operational status</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60 backdrop-blur-md">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
-                <Shield className="w-5 h-5" />
+            <div className="flex items-center gap-3.5 bg-[#19191b] p-3.5 rounded-xl border border-white/[0.08]">
+              <div className="w-9 h-9 rounded-lg bg-[#232325] flex items-center justify-center text-[#a1a1a6] shrink-0">
+                <Shield className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Track documents and renewals</h4>
-                <p className="text-xs text-slate-400">Insurance, PUC, Fitness certificates & Road Tax alerts</p>
+                <h4 className="text-sm font-medium text-[#ededed]">Track documents and renewals</h4>
+                <p className="text-xs text-[#a1a1a6]">Insurance, PUC, fitness certificates, and road tax alerts</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60 backdrop-blur-md">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
-                <BarChart3 className="w-5 h-5" />
+            <div className="flex items-center gap-3.5 bg-[#19191b] p-3.5 rounded-xl border border-white/[0.08]">
+              <div className="w-9 h-9 rounded-lg bg-[#232325] flex items-center justify-center text-[#a1a1a6] shrink-0">
+                <BarChart3 className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Monitor expenses and servicing</h4>
-                <p className="text-xs text-slate-400">Fuel logs, maintenance expenses & garage invoices</p>
+                <h4 className="text-sm font-medium text-[#ededed]">Monitor expenses and servicing</h4>
+                <p className="text-xs text-[#a1a1a6]">Fuel logs, maintenance records, and garage invoices</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60 backdrop-blur-md">
-              <div className="w-9 h-9 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
-                <Clock className="w-5 h-5" />
+            <div className="flex items-center gap-3.5 bg-[#19191b] p-3.5 rounded-xl border border-white/[0.08]">
+              <div className="w-9 h-9 rounded-lg bg-[#232325] flex items-center justify-center text-[#a1a1a6] shrink-0">
+                <Clock className="w-4 h-4" strokeWidth={1.5} />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">Keep your fleet running smoothly</h4>
-                <p className="text-xs text-slate-400">Automated reminders & driver assignment workflows</p>
+                <h4 className="text-sm font-medium text-[#ededed]">Automated expiry reminders</h4>
+                <p className="text-xs text-[#a1a1a6]">Scheduled compliance checks and driver assignment workflows</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Commercial Fleet Showcase Image & Testimonial */}
-        <div className="relative z-10 space-y-3 pt-6 border-t border-slate-800">
-          <div className="relative rounded-2xl overflow-hidden h-36 border border-slate-700 shadow-2xl">
+        {/* Bottom Commercial Fleet Showcase Image */}
+        <div className="relative z-10 space-y-3 pt-6 border-t border-white/[0.08]">
+          <div className="relative rounded-xl overflow-hidden h-36 border border-white/[0.08]">
             <img
               src="/images/fleet_hero_truck_bus.jpg"
               alt="Commercial Fleet Trucks and Buses"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#141415] via-[#141415]/30 to-transparent" />
             <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                Trusted by 500+ growing fleet businesses
+              <span className="text-xs font-medium text-[#ededed] flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-[#4cc38a]" strokeWidth={1.5} />
+                RTO compliance and fleet ledger
               </span>
-              <div className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-                <span className="w-2 h-2 rounded-full bg-slate-600" />
-                <span className="w-2 h-2 rounded-full bg-slate-600" />
-                <span className="w-2 h-2 rounded-full bg-slate-600" />
-              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Right Panel - Sign In Form matching Design Spec */}
-      <div className="flex-1 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-white text-slate-900">
+      {/* Right Panel - Sign In Form */}
+      <div className="flex-1 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-white text-[#171717]">
         <div className="lg:hidden flex items-center gap-3 mb-6">
           <img
             src="/images/webrajya_logo_badge.png"
             alt="WebRajya My Garage Logo"
-            className="w-12 h-12 object-contain shrink-0"
+            className="w-10 h-10 object-contain shrink-0"
           />
           <div>
-            <h1 className="font-extrabold text-xl text-slate-900 tracking-tight">WebRajya My Garage</h1>
-            <p className="text-[10px] text-blue-600 font-bold uppercase tracking-wider">
-              Vehicle &bull; Documents &bull; Reminders
+            <h1 className="font-semibold text-lg text-[#171717]">WebRajya My Garage</h1>
+            <p className="text-xs text-[#737373]">
+              Vehicle, documents &amp; reminders
             </p>
           </div>
         </div>
 
-        <div className="w-full max-w-md mx-auto space-y-8 my-auto">
+        <div className="w-full max-w-md mx-auto space-y-6 my-auto">
           <div className="text-center sm:text-left">
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Welcome Back</h2>
-            <p className="text-xs text-slate-500 mt-1 font-medium">Sign in to your MyGarage account</p>
+            <h2 className="text-2xl font-medium text-[#171717]">Sign in</h2>
+            <p className="text-xs text-[#737373] mt-1">Sign in to your MyGarage account</p>
           </div>
 
           {/* Tab Switcher: Email vs Phone */}
-          <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <div className="flex rounded-lg bg-[#f4f4f5] p-1 border border-black/[0.08]">
             <button
               type="button"
               onClick={() => setAuthMethod('email')}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
+              className={`flex-1 h-8 text-xs font-medium rounded-md transition-colors ${
                 authMethod === 'email'
-                  ? 'bg-white text-blue-600 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.05)]'
+                  : 'text-[#525252] hover:text-[#171717]'
               }`}
             >
               Email
@@ -164,37 +155,37 @@ export function LoginView() {
             <button
               type="button"
               onClick={() => setAuthMethod('phone')}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
+              className={`flex-1 h-8 text-xs font-medium rounded-md transition-colors ${
                 authMethod === 'phone'
-                  ? 'bg-white text-blue-600 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.05)]'
+                  : 'text-[#525252] hover:text-[#171717]'
               }`}
             >
               Phone
             </button>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-5">
+          <form onSubmit={handleLogin} className="space-y-4">
             {authMethod === 'email' ? (
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-[#525252] mb-1.5">
                   Email address
                 </label>
                 <div className="relative">
-                  <Mail className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#737373] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
                   <input
                     type="email"
                     required
                     placeholder="you@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all bg-white"
+                    className="w-full h-10 pl-9 pr-4 rounded-lg border border-black/[0.12] text-sm text-[#171717] placeholder-[#737373] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-colors bg-white"
                   />
                 </div>
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-medium text-[#525252] mb-1.5">
                   Phone number
                 </label>
                 <div className="relative">
@@ -204,7 +195,7 @@ export function LoginView() {
                     placeholder="+91 98765 43210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all bg-white"
+                    className="w-full h-10 px-3.5 rounded-lg border border-black/[0.12] text-sm text-[#171717] placeholder-[#737373] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-colors bg-white"
                   />
                 </div>
               </div>
@@ -212,32 +203,32 @@ export function LoginView() {
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-[#525252]">
                   Password
                 </label>
                 <Link
                   href="/auth/forgot-password"
-                  className="text-xs font-bold text-blue-600 hover:underline"
+                  className="text-xs font-medium text-[#2563EB] hover:underline"
                 >
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="w-4.5 h-4.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[#737373] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all bg-white"
+                  className="w-full h-10 pl-9 pr-10 rounded-lg border border-black/[0.12] text-sm text-[#171717] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:border-[#2563EB] transition-colors bg-white"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737373] hover:text-[#171717]"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.5} /> : <Eye className="w-4 h-4" strokeWidth={1.5} />}
                 </button>
               </div>
             </div>
@@ -248,26 +239,26 @@ export function LoginView() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded text-blue-600 border-slate-300 focus:ring-blue-500"
+                  className="w-4 h-4 rounded text-[#2563EB] border-black/[0.2] focus:ring-[#2563EB]"
                 />
-                <span className="text-xs font-semibold text-slate-600">Remember me</span>
+                <span className="text-xs text-[#525252]">Remember me</span>
               </label>
             </div>
 
             <button
               type="submit"
-              className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              className="w-full h-10 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium rounded-lg text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
             >
-              Sign In <ArrowRight className="w-4 h-4" />
+              Sign in <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
             </button>
           </form>
 
           {/* Social Divider */}
-          <div className="relative my-6 text-center">
+          <div className="relative my-5 text-center">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-200" />
+              <div className="w-full border-t border-black/[0.08]" />
             </div>
-            <span className="relative px-3 bg-white text-xs font-semibold text-slate-400 uppercase">
+            <span className="relative px-3 bg-white text-xs text-[#737373]">
               or continue with
             </span>
           </div>
@@ -276,7 +267,7 @@ export function LoginView() {
           <button
             type="button"
             onClick={handleGoogleLogin}
-            className="w-full py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-3 cursor-pointer"
+            className="w-full h-10 px-4 rounded-lg border border-black/[0.12] bg-white hover:bg-[#f4f4f5] text-[#171717] font-medium text-xs transition-colors flex items-center justify-center gap-2.5 cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path

@@ -19,18 +19,21 @@ import {
   Calendar,
   CreditCard,
   TrendingUp,
-  DollarSign
+  DollarSign,
 } from 'lucide-react';
 
 export function ExpenseTracker() {
-  const { expenses, vehicles, deleteExpense, openModal, settings } = useGarage();
+  const { expenses, vehicles, deleteExpense, openModal, settings } =
+    useGarage();
 
   const [searchFilter, setSearchFilter] = useState('');
   const [vehicleFilter, setVehicleFilter] = useState<string>('All');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
 
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
-  const [deletingExpenseId, setDeletingExpenseId] = useState<string | null>(null);
+  const [deletingExpenseId, setDeletingExpenseId] = useState<string | null>(
+    null,
+  );
 
   // Filter logic
   const filteredExpenses = expenses.filter((exp) => {
@@ -42,13 +45,18 @@ export function ExpenseTracker() {
       exp.paymentMethod.toLowerCase().includes(searchFilter.toLowerCase()) ||
       (veh && veh.name.toLowerCase().includes(searchFilter.toLowerCase()));
 
-    const matchesVehicle = vehicleFilter === 'All' || exp.vehicleId === vehicleFilter;
-    const matchesCategory = categoryFilter === 'All' || exp.category === categoryFilter;
+    const matchesVehicle =
+      vehicleFilter === 'All' || exp.vehicleId === vehicleFilter;
+    const matchesCategory =
+      categoryFilter === 'All' || exp.category === categoryFilter;
 
     return matchesSearch && matchesVehicle && matchesCategory;
   });
 
-  const totalExpenseSum = filteredExpenses.reduce((sum, e) => sum + e.amount, 0);
+  const totalExpenseSum = filteredExpenses.reduce(
+    (sum, e) => sum + e.amount,
+    0,
+  );
 
   const handleDeleteConfirm = () => {
     if (deletingExpenseId) {
@@ -80,16 +88,19 @@ export function ExpenseTracker() {
       {/* Top Header Card */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Vehicle Expense Tracking</h2>
+          <h2 className="text-xl font-bold text-slate-900">
+            Vehicle Expense Tracking
+          </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Monitor fuel bills, insurance premiums, accessory purchases, and maintenance spending
+            Monitor fuel bills, insurance premiums, accessory purchases, and
+            maintenance spending
           </p>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <button
             onClick={handleCSVExport}
-            className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-all flex items-center gap-1.5"
+            className="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors flex items-center gap-1.5"
             title="Export to CSV Spreadsheet"
           >
             <Download className="w-4 h-4 text-slate-600" />
@@ -97,7 +108,7 @@ export function ExpenseTracker() {
           </button>
           <button
             onClick={() => openModal('expense')}
-            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-2"
+            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             Log Expense
@@ -155,19 +166,30 @@ export function ExpenseTracker() {
       {/* Visual Expense Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
-          <ExpenseChart expenses={filteredExpenses} currency={settings.currency} />
+          <ExpenseChart
+            expenses={filteredExpenses}
+            currency={settings.currency}
+          />
         </div>
         <div>
-          <CategoryPieChart expenses={filteredExpenses} currency={settings.currency} />
+          <CategoryPieChart
+            expenses={filteredExpenses}
+            currency={settings.currency}
+          />
         </div>
       </div>
 
       {/* Detailed Expense Table */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-          <h3 className="font-bold text-slate-900 text-sm">Expense Transaction Ledger</h3>
+          <h3 className="font-bold text-slate-900 text-sm">
+            Expense Transaction Ledger
+          </h3>
           <span className="text-xs font-semibold text-slate-500">
-            Total Spent: <strong className="text-slate-900">{formatCurrency(totalExpenseSum, settings.currency)}</strong>
+            Total Spent:{' '}
+            <strong className="text-slate-900">
+              {formatCurrency(totalExpenseSum, settings.currency)}
+            </strong>
           </span>
         </div>
 
@@ -183,20 +205,27 @@ export function ExpenseTracker() {
                 const veh = vehicles.find((v) => v.id === exp.vehicleId);
 
                 return (
-                  <div key={exp.id} className="p-4 space-y-2 hover:bg-slate-50 transition-colors">
+                  <div
+                    key={exp.id}
+                    className="p-4 space-y-2 hover:bg-slate-50 transition-colors"
+                  >
                     <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded bg-teal-50 text-teal-800 font-extrabold text-[10px] border border-teal-200 uppercase tracking-wide">
+                      <span className="px-2.5 py-0.5 rounded bg-teal-50 text-teal-800 font-medium text-[10px] border border-teal-200 uppercase tracking-wide">
                         {exp.category}
                       </span>
-                      <span className="text-sm font-black text-slate-900">
+                      <span className="text-sm font-semibold text-slate-900">
                         {formatCurrency(exp.amount, settings.currency)}
                       </span>
                     </div>
 
                     <div>
-                      <h4 className="text-xs font-bold text-slate-900">{exp.description}</h4>
+                      <h4 className="text-xs font-bold text-slate-900">
+                        {exp.description}
+                      </h4>
                       <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1 font-medium">
-                        <span>{veh?.name || 'N/A'} ({veh?.registrationNumber})</span>
+                        <span>
+                          {veh?.name || 'N/A'} ({veh?.registrationNumber})
+                        </span>
                         <span>{formatDate(exp.date)}</span>
                       </div>
                     </div>
@@ -208,7 +237,9 @@ export function ExpenseTracker() {
                     )}
 
                     <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400">
-                      <span className="font-semibold text-slate-600">Method: {exp.paymentMethod}</span>
+                      <span className="font-semibold text-slate-600">
+                        Method: {exp.paymentMethod}
+                      </span>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => setEditingExpense(exp)}
@@ -248,7 +279,10 @@ export function ExpenseTracker() {
                     const veh = vehicles.find((v) => v.id === exp.vehicleId);
 
                     return (
-                      <tr key={exp.id} className="hover:bg-slate-50/80 transition-colors">
+                      <tr
+                        key={exp.id}
+                        className="hover:bg-slate-50/80 transition-colors"
+                      >
                         <td className="py-3.5 px-4 font-medium text-slate-600">
                           {formatDate(exp.date)}
                         </td>

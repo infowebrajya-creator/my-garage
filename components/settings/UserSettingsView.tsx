@@ -19,13 +19,14 @@ import {
   Download,
   Smartphone,
   Wifi,
-  Sparkles
+  Sparkles,
 } from 'lucide-react';
 import { usePWA } from '@/context/PWAContext';
 
 export function UserSettingsView() {
   const { settings, updateSettings, resetAllData } = useGarage();
-  const { openInstallModal, isStandalone, isInstalled, isIOS, installApp } = usePWA();
+  const { openInstallModal, isStandalone, isInstalled, isIOS, installApp } =
+    usePWA();
 
   const [name, setName] = useState(settings.name);
   const [email, setEmail] = useState(settings.email);
@@ -70,9 +71,12 @@ export function UserSettingsView() {
       {/* Header */}
       <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Account & System Preferences</h2>
+          <h2 className="text-xl font-bold text-slate-900">
+            Account & System Preferences
+          </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Manage your owner profile, preferred currency formatting, and notification channels
+            Manage your owner profile, preferred currency formatting, and
+            notification channels
           </p>
         </div>
 
@@ -94,7 +98,10 @@ export function UserSettingsView() {
 
           <div className="flex items-center gap-4">
             <img
-              src={avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'}
+              src={
+                avatarUrl ||
+                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
+              }
               alt="Avatar"
               className="w-16 h-16 rounded-full object-cover border-2 border-blue-500 shadow-md"
             />
@@ -192,10 +199,12 @@ export function UserSettingsView() {
                 WhatsApp & SMS Duty Gateway API Configuration
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Configure background WhatsApp Cloud API credentials so shift notifications send directly to driver mobile phones without needing WhatsApp Web logged in on PC.
+                Configure background WhatsApp Cloud API credentials so shift
+                notifications send directly to driver mobile phones without
+                needing WhatsApp Web logged in on PC.
               </p>
             </div>
-            <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase rounded-full">
+            <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-medium uppercase rounded-full">
               Automated API Active
             </span>
           </div>
@@ -214,10 +223,14 @@ export function UserSettingsView() {
                 }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 bg-white"
               >
-                <option value="cloud_api">Meta WhatsApp Cloud API (Direct Background)</option>
+                <option value="cloud_api">
+                  Meta WhatsApp Cloud API (Direct Background)
+                </option>
                 <option value="twilio">Twilio WhatsApp & SMS Gateway</option>
                 <option value="ultramsg">UltraMsg Business Cloud</option>
-                <option value="qr_direct">Smart QR Code & Web Link (Free Operator Mode)</option>
+                <option value="qr_direct">
+                  Smart QR Code & Web Link (Free Operator Mode)
+                </option>
               </select>
             </div>
 
@@ -229,7 +242,9 @@ export function UserSettingsView() {
                 type="password"
                 placeholder="EAAG..."
                 value={settings.whatsappApiKey || 'nandan_api_token_live_mp22'}
-                onChange={(e) => updateSettings({ whatsappApiKey: e.target.value })}
+                onChange={(e) =>
+                  updateSettings({ whatsappApiKey: e.target.value })
+                }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono font-bold text-slate-900"
               />
             </div>
@@ -245,8 +260,13 @@ export function UserSettingsView() {
               className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
             />
             <div className="text-xs">
-              <span className="font-bold text-slate-900 block">Auto-Launch Duty Dispatch Assistant on Assignment</span>
-              <span className="text-slate-500">Automatically open the WhatsApp/SMS notification assistant after starting a driver duty sheet</span>
+              <span className="font-bold text-slate-900 block">
+                Auto-Launch Duty Dispatch Assistant on Assignment
+              </span>
+              <span className="text-slate-500">
+                Automatically open the WhatsApp/SMS notification assistant after
+                starting a driver duty sheet
+              </span>
             </div>
           </label>
         </div>
@@ -260,10 +280,12 @@ export function UserSettingsView() {
                 mParivahan & Sandbox.co.in G2C API Integration
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Connect your Sandbox.co.in developer API key to fetch real-time e-Challan traffic fines and MP-22 RTO registration records directly from Government MoRTH databases.
+                Connect your Sandbox.co.in developer API key to fetch real-time
+                e-Challan traffic fines and MP-22 RTO registration records
+                directly from Government MoRTH databases.
               </p>
             </div>
-            <span className="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold uppercase rounded-full">
+            <span className="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-medium uppercase rounded-full">
               Option 1 Active
             </span>
           </div>
@@ -287,11 +309,17 @@ export function UserSettingsView() {
                 type="password"
                 placeholder="key_live_sb_xxxxxxxxxxxxxxxx"
                 value={settings.sandboxApiKey || ''}
-                onChange={(e) => updateSettings({ sandboxApiKey: e.target.value })}
+                onChange={(e) =>
+                  updateSettings({ sandboxApiKey: e.target.value })
+                }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono font-bold text-slate-900 focus:ring-2 focus:ring-blue-500/20"
               />
               <p className="text-[11px] text-slate-500 mt-1">
-                Enter your key from <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-mono">Sandbox.co.in ➔ G2C APIs ➔ Vahan & eChallan</code>. Leave empty to use pre-configured MP-22 RTO simulation mode.
+                Enter your key from{' '}
+                <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-700 font-mono">
+                  Sandbox.co.in ➔ G2C APIs ➔ Vahan & eChallan
+                </code>
+                . Leave empty to use pre-configured MP-22 RTO simulation mode.
               </p>
             </div>
           </div>
@@ -309,13 +337,20 @@ export function UserSettingsView() {
                 type="checkbox"
                 checked={notifications.email}
                 onChange={(e) =>
-                  setNotifications({ ...notifications, email: e.target.checked })
+                  setNotifications({
+                    ...notifications,
+                    email: e.target.checked,
+                  })
                 }
                 className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
               />
               <div className="text-xs">
-                <span className="font-bold text-slate-900 block">Email Notifications</span>
-                <span className="text-slate-500">Receive document expiry warnings in your inbox</span>
+                <span className="font-bold text-slate-900 block">
+                  Email Notifications
+                </span>
+                <span className="text-slate-500">
+                  Receive document expiry warnings in your inbox
+                </span>
               </div>
             </label>
 
@@ -329,8 +364,12 @@ export function UserSettingsView() {
                 className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
               />
               <div className="text-xs">
-                <span className="font-bold text-slate-900 block">SMS Text Alerts</span>
-                <span className="text-slate-500">Get high priority urgent alerts on your mobile device</span>
+                <span className="font-bold text-slate-900 block">
+                  SMS Text Alerts
+                </span>
+                <span className="text-slate-500">
+                  Get high priority urgent alerts on your mobile device
+                </span>
               </div>
             </label>
 
@@ -339,13 +378,20 @@ export function UserSettingsView() {
                 type="checkbox"
                 checked={notifications.whatsapp}
                 onChange={(e) =>
-                  setNotifications({ ...notifications, whatsapp: e.target.checked })
+                  setNotifications({
+                    ...notifications,
+                    whatsapp: e.target.checked,
+                  })
                 }
                 className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
               />
               <div className="text-xs">
-                <span className="font-bold text-slate-900 block">WhatsApp Messages</span>
-                <span className="text-slate-500">Receive instant vehicle maintenance alerts on WhatsApp</span>
+                <span className="font-bold text-slate-900 block">
+                  WhatsApp Messages
+                </span>
+                <span className="text-slate-500">
+                  Receive instant vehicle maintenance alerts on WhatsApp
+                </span>
               </div>
             </label>
           </div>
@@ -354,7 +400,7 @@ export function UserSettingsView() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl shadow-md transition-all flex items-center gap-2"
+            className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-xl shadow-md transition-colors flex items-center gap-2"
           >
             <Save className="w-4 h-4" />
             Save Account Preferences
@@ -379,33 +425,37 @@ export function UserSettingsView() {
                   App Installation & Progressive Web App (PWA)
                 </h3>
                 {isStandalone ? (
-                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Standalone App
+                  <span className="px-2 py-0.5 rounded text-[10px] font-medium uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />{' '}
+                    Standalone App
                   </span>
                 ) : (
-                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-medium uppercase bg-blue-50 text-blue-700 border border-blue-200">
                     Browser Mode
                   </span>
                 )}
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                Install WebRajya My Garage directly onto your Android, iPhone, or Desktop as a fast native app
+                Install WebRajya My Garage directly onto your Android, iPhone,
+                or Desktop as a fast native app
               </p>
             </div>
           </div>
 
           <button
             onClick={openInstallModal}
-            className="px-4 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-2 shrink-0 cursor-pointer self-start sm:self-auto"
+            className="px-4 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-2 shrink-0 cursor-pointer self-start sm:self-auto"
           >
             <Download className="w-4 h-4" />
-            <span>{isStandalone ? 'View App Details' : 'Install App on Device'}</span>
+            <span>
+              {isStandalone ? 'View App Details' : 'Install App on Device'}
+            </span>
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">
               Offline Storage
             </span>
             <div className="flex items-center gap-1.5 mt-1 text-emerald-700 font-bold">
@@ -418,7 +468,7 @@ export function UserSettingsView() {
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">
               Home Screen Launch
             </span>
             <div className="flex items-center gap-1.5 mt-1 text-slate-900 font-bold">
@@ -431,7 +481,7 @@ export function UserSettingsView() {
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">
               Device Compatibility
             </span>
             <div className="flex items-center gap-1.5 mt-1 text-blue-700 font-bold">
@@ -446,7 +496,10 @@ export function UserSettingsView() {
       </div>
 
       {/* Security Section (UI Only) */}
-      <form onSubmit={handlePasswordSubmit} className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4">
+      <form
+        onSubmit={handlePasswordSubmit}
+        className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4"
+      >
         <h3 className="font-bold text-slate-900 text-sm border-b border-slate-100 pb-3">
           Security & Password Change (Mock UI)
         </h3>

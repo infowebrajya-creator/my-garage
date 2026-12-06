@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
-  Navigation,
   Car,
   Users,
   FileText,
@@ -44,10 +43,9 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
 
   const navSections = [
     {
-      title: 'FLEET MANAGEMENT',
+      title: 'Fleet management',
       items: [
         { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-        { name: 'Live GPS Telematics', href: '/tracking', icon: Navigation },
         { name: 'Vehicles', href: '/vehicles', icon: Car },
         { name: 'Drivers', href: '/drivers', icon: Users },
         { name: 'Document Locker', href: '/documents', icon: FileText },
@@ -60,7 +58,7 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
       ],
     },
     {
-      title: 'SYSTEM & PREFERENCES',
+      title: 'System & preferences',
       items: [
         { name: 'Expiry Reminders', href: '/reminders', icon: Bell },
         { name: 'Billing & Plans', href: '/billing', icon: CreditCard },
@@ -76,23 +74,21 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
   };
 
   return (
-    <aside className="w-64 bg-[#FAF8F5] text-slate-800 flex flex-col h-full shrink-0 select-none border-r border-slate-200/90 relative overflow-hidden shadow-2xs">
+    <aside className="w-64 bg-white text-[#171717] flex flex-col h-full shrink-0 select-none border-r border-black/[0.08] relative overflow-hidden">
       {/* Brand Header */}
-      <div className="h-20 px-6 flex items-center justify-between border-b border-slate-200/80">
+      <div className="h-16 px-4 flex items-center justify-between border-b border-black/[0.08]">
         <Link href="/dashboard" className="flex items-center gap-2.5 group">
           <img
             src="/images/webrajya_logo_badge.png"
             alt="WebRajya My Garage Logo"
-            className="w-11 h-11 object-contain drop-shadow-sm group-hover:scale-105 transition-transform shrink-0"
+            className="w-9 h-9 object-contain shrink-0"
           />
           <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-black text-slate-900 tracking-tight text-sm leading-none">
-                WEBRAJYA
-              </span>
-            </div>
-            <p className="text-[10px] text-blue-600 font-extrabold tracking-widest uppercase mt-0.5">
-              MY GARAGE
+            <span className="font-semibold text-[#171717] text-sm leading-none block">
+              WebRajya
+            </span>
+            <p className="text-xs text-[#525252] mt-0.5 leading-none">
+              My Garage
             </p>
           </div>
         </Link>
@@ -100,9 +96,9 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
         {onCloseMobile && (
           <button
             onClick={onCloseMobile}
-            className="md:hidden text-slate-400 hover:text-slate-800 p-1 rounded-lg hover:bg-slate-200/60 transition-colors"
+            className="md:hidden text-[#737373] hover:text-[#171717] p-1 rounded-lg hover:bg-neutral-100 transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         )}
       </div>
@@ -114,92 +110,92 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
             openModal('vehicle');
             if (onCloseMobile) onCloseMobile();
           }}
-          className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition-all flex items-center justify-center gap-2 border border-blue-600 hover:scale-[1.01] active:scale-95 cursor-pointer"
+          className="w-full h-9 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-[13px] font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
         >
-          <Plus className="w-4 h-4 text-white" />
-          Add Vehicle
+          <Plus className="w-4 h-4 text-white" strokeWidth={1.5} />
+          Add vehicle
         </button>
       </div>
 
       {/* Navigation Sections */}
-      <nav className="flex-1 px-3 py-2 space-y-4 overflow-y-auto">
+      <nav className="flex-1 px-3 pb-4 overflow-y-auto">
         {navSections.map((section, idx) => (
-          <div key={idx} className="space-y-1">
-            <h4 className="px-3.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1.5">
+          <div key={idx} className={idx > 0 ? 'mt-6' : 'mt-2'}>
+            <h4 className="px-3 text-xs font-medium text-[#737373] mb-2">
               {section.title}
             </h4>
-            {section.items.map((item) => {
-              const isActive =
-                pathname === item.href ||
-                (item.href !== '/dashboard' && pathname?.startsWith(item.href));
-              const Icon = item.icon;
+            <div className="space-y-1">
+              {section.items.map((item) => {
+                const isActive =
+                  pathname === item.href ||
+                  (item.href !== '/dashboard' && pathname?.startsWith(item.href));
+                const Icon = item.icon;
 
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={onCloseMobile}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs transition-all duration-150 group font-bold ${
-                    isActive
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 font-semibold'
-                  }`}
-                >
-                  <Icon
-                    className={`w-4 h-4 transition-transform group-hover:scale-105 ${
-                      isActive ? 'text-white' : 'text-slate-400 group-hover:text-blue-600'
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={onCloseMobile}
+                    className={`flex items-center gap-2.5 px-3 h-9 rounded-lg text-[13px] transition-colors ${
+                      isActive
+                        ? 'bg-[#2563EB]/10 text-[#1D4ED8] font-medium'
+                        : 'text-[#525252] hover:text-[#171717] hover:bg-[#f4f4f5] font-normal'
                     }`}
-                  />
-                  <span>{item.name}</span>
-                </Link>
-              );
-            })}
+                  >
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${
+                        isActive ? 'text-[#2563EB]' : 'text-[#737373]'
+                      }`}
+                      strokeWidth={1.5}
+                    />
+                    <span className="truncate">{item.name}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         ))}
       </nav>
 
       {/* PWA Install Entry */}
-      <div className="px-4 py-2.5 border-t border-slate-200/80 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent">
+      <div className="px-4 py-3 border-t border-black/[0.08]">
         <button
           onClick={() => {
             if (onCloseMobile) onCloseMobile();
             openInstallModal();
           }}
-          className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white hover:bg-amber-50 border border-amber-300/80 text-amber-950 font-bold text-xs transition-all shadow-2xs hover:shadow-xs cursor-pointer group active:scale-[0.98]"
+          className="w-full h-9 flex items-center justify-between px-3 rounded-lg bg-[#f4f4f5] hover:bg-neutral-200/70 border border-black/[0.08] text-[#171717] font-medium text-xs transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <Download className="w-3.5 h-3.5 text-amber-600 group-hover:scale-110 transition-transform" />
-            <span>{isStandalone ? 'App Mode Active' : 'Install App'}</span>
+            <Download className="w-4 h-4 text-[#525252]" strokeWidth={1.5} />
+            <span>{isStandalone ? 'App mode active' : 'Install app'}</span>
           </div>
-          <span className="text-[10px] uppercase font-extrabold px-1.5 py-0.5 bg-amber-500 text-slate-950 rounded shadow-2xs">
-            PWA
-          </span>
         </button>
       </div>
 
       {/* Bottom User Card & Logout */}
-      <div className="p-4 border-t border-slate-200/80 bg-white">
-        <div className="flex items-center gap-3 mb-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+      <div className="p-4 border-t border-black/[0.08] bg-white">
+        <div className="flex items-center gap-3 mb-3 p-2 rounded-lg bg-[#fafafa] border border-black/[0.08]">
           <img
             src={
               settings.avatarUrl ||
               'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
             }
             alt="User Avatar"
-            className="w-9 h-9 rounded-full object-cover border-2 border-blue-500/30 shadow-2xs"
+            className="w-8 h-8 rounded-full object-cover border border-black/[0.08]"
           />
           <div className="flex-1 min-w-0">
-            <h5 className="text-xs font-extrabold text-slate-900 truncate">{settings.name}</h5>
-            <p className="text-[10px] text-slate-500 font-semibold truncate">{settings.email || 'Fleet Administrator'}</p>
+            <h5 className="text-xs font-medium text-[#171717] truncate">{settings.name}</h5>
+            <p className="text-[11px] text-[#737373] truncate">{settings.email || 'Fleet administrator'}</p>
           </div>
         </div>
 
         <button
           onClick={handleLogout}
-          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition-colors border border-rose-200/80 cursor-pointer"
+          className="w-full h-9 flex items-center justify-center gap-2 px-3 rounded-lg text-xs font-medium text-[#525252] hover:text-[#dc2626] hover:bg-red-50/60 transition-colors border border-black/[0.08] cursor-pointer"
         >
-          <LogOut className="w-3.5 h-3.5" />
-          <span>Sign Out</span>
+          <LogOut className="w-4 h-4" strokeWidth={1.5} />
+          <span>Sign out</span>
         </button>
       </div>
     </aside>

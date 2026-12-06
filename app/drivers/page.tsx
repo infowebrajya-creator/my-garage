@@ -19,7 +19,7 @@ import {
   ChevronRight,
   UserCheck,
   Edit2,
-  FileSpreadsheet
+  FileSpreadsheet,
 } from 'lucide-react';
 import LicensePlate from '@/components/ui/LicensePlate';
 import { TripModal } from '@/components/modals/TripModal';
@@ -41,7 +41,9 @@ export default function DriversPage() {
   const [showDriverModal, setShowDriverModal] = useState(false);
   const [showTripModal, setShowTripModal] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
-  const [tripToCompleteId, setTripToCompleteId] = useState<string | undefined>(undefined);
+  const [tripToCompleteId, setTripToCompleteId] = useState<string | undefined>(
+    undefined,
+  );
   const [tripToEdit, setTripToEdit] = useState<TripRecord | null>(null);
   const [notifyTrip, setNotifyTrip] = useState<TripRecord | null>(null);
 
@@ -53,8 +55,9 @@ export default function DriversPage() {
   const filteredDrivers = drivers.filter(
     (d) =>
       d.name.toLowerCase().includes(search.toLowerCase()) ||
-      (d.assignedVehicleName && d.assignedVehicleName.toLowerCase().includes(search.toLowerCase())) ||
-      d.licenseNumber.toLowerCase().includes(search.toLowerCase())
+      (d.assignedVehicleName &&
+        d.assignedVehicleName.toLowerCase().includes(search.toLowerCase())) ||
+      d.licenseNumber.toLowerCase().includes(search.toLowerCase()),
   );
 
   const filteredTrips = trips.filter((t) => {
@@ -74,31 +77,35 @@ export default function DriversPage() {
     return matchesSearch && matchesDate && t.status === statusFilter;
   });
 
-  const activeTripsCount = trips.filter((t) => t.status === 'In Progress').length;
+  const activeTripsCount = trips.filter(
+    (t) => t.status === 'In Progress',
+  ).length;
 
   return (
     <AppLayout>
       <div className="space-y-6">
         {/* Header Hero Section */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="bg-white p-6 sm:p-8 rounded-xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2">
               <span className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
                 <Users className="w-5 h-5" />
               </span>
-              <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-2xl font-medium text-slate-900 ">
                 Driver Duty Roster & Trip Sheet Logger
               </h2>
             </div>
             <p className="text-xs text-slate-500 mt-1 max-w-xl leading-relaxed">
-              Assign drivers to fleet vehicles, track start and final odometer readings, calculate trip distances, and manage commercial license compliance.
+              Assign drivers to fleet vehicles, track start and final odometer
+              readings, calculate trip distances, and manage commercial license
+              compliance.
             </p>
           </div>
 
           <div className="flex items-center gap-2.5 w-full md:w-auto flex-wrap">
             <button
               onClick={() => setShowReportModal(true)}
-              className="flex-1 md:flex-initial px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 md:flex-initial px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <FileSpreadsheet className="w-4 h-4" />
               Driver Duty Report
@@ -108,14 +115,14 @@ export default function DriversPage() {
                 setTripToCompleteId(undefined);
                 setShowTripModal(true);
               }}
-              className="flex-1 md:flex-initial px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 md:flex-initial px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-white" />
               Start New Trip Duty
             </button>
             <button
               onClick={() => setShowDriverModal(true)}
-              className="flex-1 md:flex-initial px-4 py-2.5 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="flex-1 md:flex-initial px-4 py-2.5 bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <Plus className="w-4 h-4 text-indigo-600" />
               Onboard Driver
@@ -128,7 +135,7 @@ export default function DriversPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('roster')}
-              className={`px-4 py-3 text-xs font-extrabold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-3 text-xs font-medium border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
                 activeTab === 'roster'
                   ? 'border-blue-600 text-blue-600 bg-white rounded-t-xl'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -137,7 +144,7 @@ export default function DriversPage() {
               <Navigation className="w-4 h-4" />
               Trip Sheet Ledger ({trips.length})
               {activeTripsCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500 text-white font-mono font-bold animate-pulse">
+                <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500 text-white font-mono font-bold ">
                   {activeTripsCount} Active
                 </span>
               )}
@@ -145,7 +152,7 @@ export default function DriversPage() {
 
             <button
               onClick={() => setActiveTab('drivers')}
-              className={`px-4 py-3 text-xs font-extrabold border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
+              className={`px-4 py-3 text-xs font-medium border-b-2 transition-colors flex items-center gap-2 cursor-pointer ${
                 activeTab === 'drivers'
                   ? 'border-blue-600 text-blue-600 bg-white rounded-t-xl'
                   : 'border-transparent text-slate-500 hover:text-slate-900'
@@ -170,15 +177,15 @@ export default function DriversPage() {
               }
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-2xs"
+              className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 "
             />
           </div>
 
           {activeTab === 'roster' && (
             <div className="flex flex-wrap items-center gap-2 self-stretch sm:self-auto">
               {/* Date Selector Filter */}
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
-                <span className="text-[10px] font-black uppercase text-slate-400 px-2 flex items-center gap-1">
+              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 ">
+                <span className="text-[10px] font-semibold uppercase text-slate-400 px-2 flex items-center gap-1">
                   <Calendar className="w-3 h-3 text-slate-400" /> Date:
                 </span>
                 {['Today', 'Yesterday', 'All'].map((dt) => (
@@ -197,7 +204,7 @@ export default function DriversPage() {
               </div>
 
               {/* Duty Status Filter */}
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
+              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 ">
                 {['All', 'In Progress', 'Completed'].map((st) => (
                   <button
                     key={st}
@@ -220,9 +227,11 @@ export default function DriversPage() {
         {activeTab === 'roster' && (
           <div className="space-y-4">
             {filteredTrips.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-slate-200/80 p-12 text-center">
+              <div className="bg-white rounded-xl border border-slate-200/80 p-12 text-center">
                 <Navigation className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="font-extrabold text-slate-900 text-base">No Trip Sheets Found</h3>
+                <h3 className="font-medium text-slate-900 text-base">
+                  No Trip Sheets Found
+                </h3>
                 <p className="text-xs text-slate-500 mt-1 mb-6">
                   Start a new duty shift to log start and end odometer readings.
                 </p>
@@ -240,36 +249,41 @@ export default function DriversPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {filteredTrips.map((trip) => {
                   const veh = vehicles.find((v) => v.id === trip.vehicleId);
-                  const isCommercial = veh ? (veh.type === 'Bus' || veh.type === 'Truck' as any) : false;
+                  const isCommercial = veh
+                    ? veh.type === 'Bus' || veh.type === ('Truck' as any)
+                    : false;
 
                   return (
                     <div
                       key={trip.id}
-                      className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
+                      className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-colors space-y-4"
                     >
                       {/* Trip Card Header */}
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-[10px] text-slate-400 font-extrabold uppercase">
+                            <span className="font-mono text-[10px] text-slate-400 font-medium uppercase">
                               #{trip.id}
                             </span>
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase border ${
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${
                                 trip.status === 'In Progress'
-                                  ? 'bg-amber-50 text-amber-700 border-amber-200 animate-pulse'
+                                  ? 'bg-amber-50 text-amber-700 border-amber-200 '
                                   : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                               }`}
                             >
                               {trip.status}
                             </span>
                           </div>
-                          <h3 className="font-extrabold text-slate-900 text-base mt-1">
+                          <h3 className="font-medium text-slate-900 text-base mt-1">
                             {trip.purpose}
                           </h3>
                           <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
                             <Users className="w-3.5 h-3.5 text-indigo-600" />
-                            Driver: <strong className="text-slate-800">{trip.driverName}</strong>
+                            Driver:{' '}
+                            <strong className="text-slate-800">
+                              {trip.driverName}
+                            </strong>
                           </p>
                         </div>
 
@@ -297,14 +311,18 @@ export default function DriversPage() {
                             <MapPin className="w-4 h-4 shrink-0" />
                           </div>
                           <div>
-                            <span className="text-[10px] text-slate-400 uppercase font-bold block">Assigned Route</span>
-                            <span className="font-extrabold text-slate-900 text-xs">
+                            <span className="text-[10px] text-slate-400 uppercase font-bold block">
+                              Assigned Route
+                            </span>
+                            <span className="font-medium text-slate-900 text-xs">
                               {trip.startLocation} &rarr; {trip.destination}
                             </span>
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-slate-400 uppercase font-bold block">Assigned Vehicle</span>
+                          <span className="text-[10px] text-slate-400 uppercase font-bold block">
+                            Assigned Vehicle
+                          </span>
                           <span className="font-bold text-slate-800 text-xs truncate max-w-[130px] block">
                             {trip.vehicleName}
                           </span>
@@ -316,14 +334,26 @@ export default function DriversPage() {
                         <span className="text-[11px] text-slate-600 flex items-center gap-1 font-bold">
                           <Clock className="w-3.5 h-3.5 text-blue-500" />
                           <span>
-                            {new Date(trip.startTime).toISOString().split('T')[0] === todayStr ? 'Today' : new Date(trip.startTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })} &bull; {new Date(trip.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            {new Date(trip.startTime)
+                              .toISOString()
+                              .split('T')[0] === todayStr
+                              ? 'Today'
+                              : new Date(trip.startTime).toLocaleDateString(
+                                  'en-IN',
+                                  { day: '2-digit', month: 'short' },
+                                )}{' '}
+                            &bull;{' '}
+                            {new Date(trip.startTime).toLocaleTimeString([], {
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })}
                           </span>
                         </span>
 
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => setNotifyTrip(trip)}
-                            className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-extrabold rounded-xl text-xs transition-colors flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-medium rounded-xl text-xs transition-colors flex items-center gap-1 cursor-pointer"
                             title="Send WhatsApp & SMS Duty Notification"
                           >
                             <Send className="w-3.5 h-3.5 text-blue-600" />
@@ -362,15 +392,17 @@ export default function DriversPage() {
             {filteredDrivers.map((drv) => (
               <div
                 key={drv.id}
-                className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all space-y-4"
+                className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-colors space-y-4"
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black text-base border border-indigo-100">
+                    <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-semibold text-base border border-indigo-100">
                       {drv.name.charAt(0)}
                     </div>
                     <div>
-                      <h3 className="font-extrabold text-slate-900 text-sm">{drv.name}</h3>
+                      <h3 className="font-medium text-slate-900 text-sm">
+                        {drv.name}
+                      </h3>
                       <a
                         href={`tel:${drv.phone}`}
                         className="text-[11px] text-slate-500 hover:text-indigo-600 flex items-center gap-1 mt-0.5 font-medium"
@@ -382,12 +414,12 @@ export default function DriversPage() {
                   </div>
 
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase border ${
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${
                       drv.status === 'Active'
                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         : drv.status === 'On Trip'
-                        ? 'bg-amber-50 text-amber-700 border-amber-200 animate-pulse'
-                        : 'bg-slate-100 text-slate-600 border-slate-200'
+                          ? 'bg-amber-50 text-amber-700 border-amber-200 '
+                          : 'bg-slate-100 text-slate-600 border-slate-200'
                     }`}
                   >
                     {drv.status}
@@ -396,20 +428,34 @@ export default function DriversPage() {
 
                 <div className="p-3 bg-slate-50 rounded-2xl space-y-2 text-xs border border-slate-100">
                   <div className="flex justify-between">
-                    <span className="text-slate-400 font-semibold">License No:</span>
-                    <span className="font-mono font-bold text-slate-800">{drv.licenseNumber}</span>
+                    <span className="text-slate-400 font-semibold">
+                      License No:
+                    </span>
+                    <span className="font-mono font-bold text-slate-800">
+                      {drv.licenseNumber}
+                    </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400 font-semibold">License Expiry:</span>
-                    <span className="font-bold text-slate-800">{drv.licenseExpiry}</span>
+                    <span className="text-slate-400 font-semibold">
+                      License Expiry:
+                    </span>
+                    <span className="font-bold text-slate-800">
+                      {drv.licenseExpiry}
+                    </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400 font-semibold">Experience:</span>
-                    <span className="font-bold text-slate-800">{drv.experience}</span>
+                    <span className="text-slate-400 font-semibold">
+                      Experience:
+                    </span>
+                    <span className="font-bold text-slate-800">
+                      {drv.experience}
+                    </span>
                   </div>
                   <div className="flex justify-between pt-1 border-t border-slate-200/60">
-                    <span className="text-slate-400 font-semibold">Assigned Fleet Vehicle:</span>
-                    <span className="font-extrabold text-indigo-600 truncate max-w-[140px]">
+                    <span className="text-slate-400 font-semibold">
+                      Assigned Fleet Vehicle:
+                    </span>
+                    <span className="font-medium text-indigo-600 truncate max-w-[140px]">
                       {drv.assignedVehicleName || 'Unassigned'}
                     </span>
                   </div>

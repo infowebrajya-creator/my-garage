@@ -11,8 +11,8 @@ interface ExpiryBadgeProps {
 export function DocumentStatusBadge({ status, daysRemaining, className = '' }: ExpiryBadgeProps) {
   if (status === 'expired') {
     return (
-      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200/80 ${className}`}>
-        <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-red-50 text-[#dc2626] border border-red-200/80 tabular-nums ${className}`}>
+        <AlertCircle className="w-3.5 h-3.5 text-[#dc2626]" strokeWidth={1.5} />
         Expired {daysRemaining !== undefined && Math.abs(daysRemaining) > 0 ? `(${Math.abs(daysRemaining)}d ago)` : ''}
       </span>
     );
@@ -20,16 +20,16 @@ export function DocumentStatusBadge({ status, daysRemaining, className = '' }: E
 
   if (status === 'expiring_soon') {
     return (
-      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200/80 ${className}`}>
-        <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-        Expiring Soon {daysRemaining !== undefined ? `(${daysRemaining}d left)` : ''}
+      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200/80 tabular-nums ${className}`}>
+        <AlertTriangle className="w-3.5 h-3.5 text-amber-600" strokeWidth={1.5} />
+        Expiring soon {daysRemaining !== undefined ? `(${daysRemaining}d left)` : ''}
       </span>
     );
   }
 
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80 ${className}`}>
-      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-50 text-[#16a34a] border border-emerald-200/80 tabular-nums ${className}`}>
+      <CheckCircle2 className="w-3.5 h-3.5 text-[#16a34a]" strokeWidth={1.5} />
       Valid {daysRemaining !== undefined && daysRemaining < 365 ? `(${daysRemaining}d left)` : ''}
     </span>
   );
@@ -38,20 +38,20 @@ export function DocumentStatusBadge({ status, daysRemaining, className = '' }: E
 export function PriorityBadge({ priority }: { priority: Priority }) {
   if (priority === 'High') {
     return (
-      <span className="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-rose-100 text-rose-800 border border-rose-200">
+      <span className="px-2 py-0.5 rounded-md text-xs font-medium bg-red-50 text-[#dc2626] border border-red-200/80">
         High
       </span>
     );
   }
   if (priority === 'Medium') {
     return (
-      <span className="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200">
+      <span className="px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200/80">
         Medium
       </span>
     );
   }
   return (
-    <span className="px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+    <span className="px-2 py-0.5 rounded-md text-xs font-medium bg-[#f4f4f5] text-[#525252] border border-black/[0.08]">
       Low
     </span>
   );
@@ -60,8 +60,8 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
 export function ReminderStatusBadge({ completed, dueDateStr }: { completed: boolean; dueDateStr: string }) {
   if (completed) {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
-        <CheckCircle2 className="w-3.5 h-3.5 text-slate-500" />
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-[#f4f4f5] text-[#525252] border border-black/[0.08]">
+        <CheckCircle2 className="w-3.5 h-3.5 text-[#737373]" strokeWidth={1.5} />
         Completed
       </span>
     );
@@ -75,16 +75,16 @@ export function ReminderStatusBadge({ completed, dueDateStr }: { completed: bool
 
   if (isOverdue) {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
-        <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-red-50 text-[#dc2626] border border-red-200/80">
+        <AlertCircle className="w-3.5 h-3.5 text-[#dc2626]" strokeWidth={1.5} />
         Overdue
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
-      <Clock className="w-3.5 h-3.5 text-blue-600" />
+    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-blue-50 text-[#2563EB] border border-blue-200/80">
+      <Clock className="w-3.5 h-3.5 text-[#2563EB]" strokeWidth={1.5} />
       Upcoming
     </span>
   );

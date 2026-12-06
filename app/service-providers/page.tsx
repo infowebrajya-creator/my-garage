@@ -41,20 +41,29 @@ export default function ServiceProvidersPage() {
   return (
     <AppLayout>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200/80 shadow-xs">
           <div>
             <div className="flex items-center gap-2">
               <Building2 className="w-5 h-5 text-blue-600" />
-              <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Service Providers & Workshops</h2>
+              <h2 className="text-2xl font-medium text-slate-900 ">
+                Service Providers & Workshops
+              </h2>
             </div>
             <p className="text-xs text-slate-500 mt-1">
-              Verified garages, official workshops, and emergency highway service partners
+              Verified garages, official workshops, and emergency highway
+              service partners
             </p>
           </div>
 
           <button
-            onClick={() => showToast('info', 'Add Partner Garage', 'Opening vendor onboard form...')}
-            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center gap-2 cursor-pointer"
+            onClick={() =>
+              showToast(
+                'info',
+                'Add Partner Garage',
+                'Opening vendor onboard form...',
+              )
+            }
+            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Partner Workshop
@@ -63,7 +72,10 @@ export default function ServiceProvidersPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {providers.map((p) => (
-            <div key={p.id} className="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all space-y-4">
+            <div
+              key={p.id}
+              className="bg-white p-6 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-colors space-y-4"
+            >
               <div className="flex items-start justify-between">
                 <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
                   <Wrench className="w-5 h-5" />
@@ -75,8 +87,12 @@ export default function ServiceProvidersPage() {
               </div>
 
               <div>
-                <h3 className="font-extrabold text-slate-900 text-base leading-tight">{p.name}</h3>
-                <p className="text-xs font-semibold text-blue-600 mt-1">{p.category}</p>
+                <h3 className="font-medium text-slate-900 text-base leading-tight">
+                  {p.name}
+                </h3>
+                <p className="text-xs font-semibold text-blue-600 mt-1">
+                  {p.category}
+                </p>
               </div>
 
               <div className="space-y-2 text-xs text-slate-600 pt-2 border-t border-slate-100">
@@ -91,7 +107,8 @@ export default function ServiceProvidersPage() {
               </div>
 
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-[11px] font-semibold text-slate-500">
-                Specialty: <strong className="text-slate-800">{p.specialty}</strong>
+                Specialty:{' '}
+                <strong className="text-slate-800">{p.specialty}</strong>
               </div>
             </div>
           ))}

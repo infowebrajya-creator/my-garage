@@ -4,11 +4,19 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useGarage } from '@/context/GarageContext';
-import { DocumentStatusBadge, ReminderStatusBadge } from '@/components/ui/StatusBadge';
+import {
+  DocumentStatusBadge,
+  ReminderStatusBadge,
+} from '@/components/ui/StatusBadge';
 import { Modal } from '@/components/ui/Modal';
 import LicensePlate from '@/components/ui/LicensePlate';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
-import { formatCurrency, formatDate, getDaysRemaining, getExpiryStatus } from '@/lib/utils';
+import {
+  formatCurrency,
+  formatDate,
+  getDaysRemaining,
+  getExpiryStatus,
+} from '@/lib/utils';
 import {
   Car,
   ArrowLeft,
@@ -28,7 +36,7 @@ import {
   ShieldCheck,
   AlertTriangle,
   Printer,
-  QrCode
+  QrCode,
 } from 'lucide-react';
 import { VehicleModal } from '../modals/VehicleModal';
 
@@ -51,11 +59,13 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
     settings,
   } = useGarage();
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'documents' | 'services' | 'expenses' | 'reminders'>('overview');
+  const [activeTab, setActiveTab] = useState<
+    'overview' | 'documents' | 'services' | 'expenses' | 'reminders'
+  >('overview');
   const [isEditing, setIsEditing] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showPassportModal, setShowPassportModal] = useState(false);
-  
+
   // Odometer Quick Update Modal state
   const [showOdometerModal, setShowOdometerModal] = useState(false);
   const [newOdometerVal, setNewOdometerVal] = useState<number>(0);
@@ -87,7 +97,10 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
   const vehicleReminders = reminders.filter((r) => r.vehicleId === vehicle.id);
 
   const totalSpent = vehicleExpenses.reduce((sum, e) => sum + e.amount, 0);
-  const totalServiceCost = vehicleServices.reduce((sum, s) => sum + s.amount, 0);
+  const totalServiceCost = vehicleServices.reduce(
+    (sum, s) => sum + s.amount,
+    0,
+  );
 
   const handleDelete = () => {
     deleteVehicle(vehicle.id);
@@ -108,7 +121,7 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
       <div className="flex items-center justify-between">
         <Link
           href="/vehicles"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 shadow-2xs hover:bg-slate-50 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white px-3.5 py-2 rounded-xl border border-slate-200/80 hover:bg-slate-50 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Vehicles
@@ -142,11 +155,14 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
 
       {/* Vehicle Hero Card */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div className="p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between bg-gradient-to-r from-slate-900 via-[#0B132B] to-slate-900 text-white relative">
+        <div className="p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center justify-between bg-[#141415] text-white relative">
           <div className="flex items-center gap-5">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl bg-slate-800 shrink-0">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-white/20 shadow-[0_1px_2px_rgba(0,0,0,0.04)] bg-slate-800 shrink-0">
               <img
-                src={vehicle.imageUrl || 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80'}
+                src={
+                  vehicle.imageUrl ||
+                  'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80'
+                }
                 alt={vehicle.name}
                 className="w-full h-full object-cover"
               />
@@ -154,26 +170,34 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
 
             <div>
               <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-500/20 text-blue-300 border border-blue-400/30">
                   {vehicle.type} &bull; {vehicle.fuelType}
                 </span>
                 {vehicle.isParivahanVerified !== false ? (
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-emerald-400" /> mParivahan Verified ({vehicle.parivahanRto || 'MP RTO'})
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-emerald-400" />{' '}
+                    mParivahan Verified ({vehicle.parivahanRto || 'MP RTO'})
                   </span>
                 ) : (
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/30 flex items-center gap-1">
-                    <AlertTriangle className="w-3 h-3 text-rose-400" /> Not Verified on mParivahan
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase bg-rose-500/20 text-rose-300 border border-rose-400/30 flex items-center gap-1">
+                    <AlertTriangle className="w-3 h-3 text-rose-400" /> Not
+                    Verified on mParivahan
                   </span>
                 )}
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-slate-800 text-slate-300 border border-slate-700">
                   Built {vehicle.year}
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">{vehicle.name}</h2>
+              <h2 className="text-xl sm:text-2xl font-medium ">
+                {vehicle.name}
+              </h2>
               <div className="flex items-center gap-3 mt-2">
-                <LicensePlate number={vehicle.registrationNumber} size="md" isCommercial={vehicle.type === 'Bus'} />
+                <LicensePlate
+                  number={vehicle.registrationNumber}
+                  size="md"
+                  isCommercial={vehicle.type === 'Bus'}
+                />
                 <span className="text-xs text-slate-300 font-medium">
                   {vehicle.brand} {vehicle.model}
                 </span>
@@ -184,9 +208,13 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
           {/* Quick Odometer & Expense Badge */}
           <div className="flex items-center gap-4 bg-slate-800/80 p-4 rounded-xl border border-slate-700/80 self-stretch md:self-auto justify-around">
             <div>
-              <span className="text-[10px] text-slate-400 font-medium uppercase block">Odometer</span>
+              <span className="text-[10px] text-slate-400 font-medium uppercase block">
+                Odometer
+              </span>
               <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="font-bold text-lg text-white">{vehicle.odometer.toLocaleString()} KM</span>
+                <span className="font-bold text-lg text-white">
+                  {vehicle.odometer.toLocaleString()} KM
+                </span>
                 <button
                   onClick={() => {
                     setNewOdometerVal(vehicle.odometer);
@@ -203,7 +231,9 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
             <div className="w-px h-8 bg-slate-700" />
 
             <div>
-              <span className="text-[10px] text-slate-400 font-medium uppercase block">Total Expenses</span>
+              <span className="text-[10px] text-slate-400 font-medium uppercase block">
+                Total Expenses
+              </span>
               <span className="font-bold text-lg text-emerald-400 mt-0.5 block">
                 {formatCurrency(totalSpent, settings.currency)}
               </span>
@@ -281,39 +311,69 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Vehicle Specs Card */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs md:col-span-2">
-              <h3 className="font-bold text-slate-900 text-sm mb-4">Vehicle Technical Specifications</h3>
+              <h3 className="font-bold text-slate-900 text-sm mb-4">
+                Vehicle Technical Specifications
+              </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">Brand</span>
-                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">{vehicle.brand}</span>
+                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">
+                    Brand
+                  </span>
+                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">
+                    {vehicle.brand}
+                  </span>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">Model Variant</span>
-                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">{vehicle.model}</span>
+                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">
+                    Model Variant
+                  </span>
+                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">
+                    {vehicle.model}
+                  </span>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">Registration</span>
+                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">
+                    Registration
+                  </span>
                   <div className="mt-1">
-                    <LicensePlate number={vehicle.registrationNumber} size="sm" isCommercial={vehicle.type === 'Bus'} />
+                    <LicensePlate
+                      number={vehicle.registrationNumber}
+                      size="sm"
+                      isCommercial={vehicle.type === 'Bus'}
+                    />
                   </div>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">Fuel Engine</span>
-                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">{vehicle.fuelType}</span>
+                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">
+                    Fuel Engine
+                  </span>
+                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">
+                    {vehicle.fuelType}
+                  </span>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">Manufacturing Year</span>
-                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">{vehicle.year}</span>
+                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">
+                    Manufacturing Year
+                  </span>
+                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">
+                    {vehicle.year}
+                  </span>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">Purchase Date</span>
-                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">{formatDate(vehicle.purchaseDate)}</span>
+                  <span className="text-slate-400 block text-[10px] font-semibold uppercase">
+                    Purchase Date
+                  </span>
+                  <span className="font-bold text-slate-900 text-sm mt-0.5 block">
+                    {formatDate(vehicle.purchaseDate)}
+                  </span>
                 </div>
               </div>
 
               {vehicle.notes && (
                 <div className="mt-5 pt-4 border-t border-slate-100">
-                  <h4 className="text-xs font-semibold text-slate-700 uppercase mb-1">Notes & Modifications</h4>
+                  <h4 className="text-xs font-semibold text-slate-700 uppercase mb-1">
+                    Notes & Modifications
+                  </h4>
                   <p className="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed">
                     {vehicle.notes}
                   </p>
@@ -324,8 +384,12 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
             {/* Quick Action Drawer */}
             <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col justify-between">
               <div>
-                <h3 className="font-bold text-slate-900 text-sm mb-1">Vehicle Actions</h3>
-                <p className="text-xs text-slate-500 mb-4">Quick shortcuts for {vehicle.name}</p>
+                <h3 className="font-bold text-slate-900 text-sm mb-1">
+                  Vehicle Actions
+                </h3>
+                <p className="text-xs text-slate-500 mb-4">
+                  Quick shortcuts for {vehicle.name}
+                </p>
 
                 <div className="space-y-2.5">
                   <button
@@ -385,7 +449,9 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
       {activeTab === 'documents' && (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 text-sm">Associated Documents</h3>
+            <h3 className="font-bold text-slate-900 text-sm">
+              Associated Documents
+            </h3>
             <button
               onClick={() => openModal('document', vehicle.id)}
               className="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1.5"
@@ -396,7 +462,8 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
 
           {vehicleDocs.length === 0 ? (
             <div className="py-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">
-              No documents stored for this vehicle yet. Click Upload Document to add RC or Insurance.
+              No documents stored for this vehicle yet. Click Upload Document to
+              add RC or Insurance.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -405,16 +472,31 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
                 const status = getExpiryStatus(doc.expiryDate);
 
                 return (
-                  <div key={doc.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between">
+                  <div
+                    key={doc.id}
+                    className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between"
+                  >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-slate-900 text-sm">{doc.type}</span>
-                        <DocumentStatusBadge status={status} daysRemaining={days} />
+                        <span className="font-bold text-slate-900 text-sm">
+                          {doc.type}
+                        </span>
+                        <DocumentStatusBadge
+                          status={status}
+                          daysRemaining={days}
+                        />
                       </div>
-                      <p className="text-xs font-mono text-slate-600 mt-1">#{doc.documentNumber}</p>
+                      <p className="text-xs font-mono text-slate-600 mt-1">
+                        #{doc.documentNumber}
+                      </p>
                       <div className="text-xs text-slate-500 mt-2 space-y-0.5">
                         <p>Issued: {formatDate(doc.issueDate)}</p>
-                        <p>Expires: <span className="font-semibold text-slate-800">{formatDate(doc.expiryDate)}</span></p>
+                        <p>
+                          Expires:{' '}
+                          <span className="font-semibold text-slate-800">
+                            {formatDate(doc.expiryDate)}
+                          </span>
+                        </p>
                       </div>
                       {doc.fileName && (
                         <div className="mt-3 flex items-center gap-2 text-xs text-blue-700 bg-blue-50 p-2 rounded-lg border border-blue-100 font-medium">
@@ -435,7 +517,9 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
       {activeTab === 'services' && (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 text-sm">Service & Maintenance Records</h3>
+            <h3 className="font-bold text-slate-900 text-sm">
+              Service & Maintenance Records
+            </h3>
             <button
               onClick={() => openModal('service', vehicle.id)}
               className="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1.5"
@@ -451,15 +535,22 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
           ) : (
             <div className="space-y-3">
               {vehicleServices.map((srv) => (
-                <div key={srv.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div
+                  key={srv.id}
+                  className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-100 text-blue-800">
                         {srv.serviceType}
                       </span>
-                      <span className="font-bold text-slate-900 text-sm">{srv.garageName}</span>
+                      <span className="font-bold text-slate-900 text-sm">
+                        {srv.garageName}
+                      </span>
                     </div>
-                    <p className="text-xs text-slate-600 mt-1">{srv.description}</p>
+                    <p className="text-xs text-slate-600 mt-1">
+                      {srv.description}
+                    </p>
                     <div className="flex items-center gap-4 text-xs text-slate-500 mt-2">
                       <span>Date: {formatDate(srv.serviceDate)}</span>
                       <span>&bull;</span>
@@ -487,7 +578,9 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
       {activeTab === 'expenses' && (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 text-sm">Vehicle Expense History</h3>
+            <h3 className="font-bold text-slate-900 text-sm">
+              Vehicle Expense History
+            </h3>
             <button
               onClick={() => openModal('expense', vehicle.id)}
               className="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1.5"
@@ -515,14 +608,20 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
                 <tbody className="divide-y divide-slate-100">
                   {vehicleExpenses.map((exp) => (
                     <tr key={exp.id} className="hover:bg-slate-50/80">
-                      <td className="py-3 px-3 font-medium text-slate-600">{formatDate(exp.date)}</td>
+                      <td className="py-3 px-3 font-medium text-slate-600">
+                        {formatDate(exp.date)}
+                      </td>
                       <td className="py-3 px-3">
                         <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-medium">
                           {exp.category}
                         </span>
                       </td>
-                      <td className="py-3 px-3 text-slate-500">{exp.paymentMethod}</td>
-                      <td className="py-3 px-3 text-slate-800">{exp.description}</td>
+                      <td className="py-3 px-3 text-slate-500">
+                        {exp.paymentMethod}
+                      </td>
+                      <td className="py-3 px-3 text-slate-800">
+                        {exp.description}
+                      </td>
                       <td className="py-3 px-3 text-right font-bold text-slate-900">
                         {formatCurrency(exp.amount, settings.currency)}
                       </td>
@@ -539,7 +638,9 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
       {activeTab === 'reminders' && (
         <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-slate-900 text-sm">Scheduled Reminders</h3>
+            <h3 className="font-bold text-slate-900 text-sm">
+              Scheduled Reminders
+            </h3>
             <button
               onClick={() => openModal('reminder', vehicle.id)}
               className="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1.5"
@@ -555,7 +656,10 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
           ) : (
             <div className="space-y-3">
               {vehicleReminders.map((rem) => (
-                <div key={rem.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 flex items-center justify-between">
+                <div
+                  key={rem.id}
+                  className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 flex items-center justify-between"
+                >
                   <div className="flex items-center gap-3">
                     <input
                       type="checkbox"
@@ -564,13 +668,20 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
                       className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
                     />
                     <div>
-                      <span className={`font-semibold text-xs ${rem.completed ? 'line-through text-slate-400' : 'text-slate-900'}`}>
+                      <span
+                        className={`font-semibold text-xs ${rem.completed ? 'line-through text-slate-400' : 'text-slate-900'}`}
+                      >
                         {rem.title}
                       </span>
-                      <p className="text-[11px] text-slate-500 mt-0.5">Category: {rem.category} &bull; Due: {rem.dueDate}</p>
+                      <p className="text-[11px] text-slate-500 mt-0.5">
+                        Category: {rem.category} &bull; Due: {rem.dueDate}
+                      </p>
                     </div>
                   </div>
-                  <ReminderStatusBadge completed={rem.completed} dueDateStr={rem.dueDate} />
+                  <ReminderStatusBadge
+                    completed={rem.completed}
+                    dueDateStr={rem.dueDate}
+                  />
                 </div>
               ))}
             </div>
@@ -660,10 +771,12 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
                     IN
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">
+                    <span className="text-[10px] uppercase font-bold text-slate-400 block">
                       Ministry of Road Transport & Highways
                     </span>
-                    <span className="text-xs font-bold text-white block">Digital Fleet Certificate</span>
+                    <span className="text-xs font-bold text-white block">
+                      Digital Fleet Certificate
+                    </span>
                   </div>
                 </div>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold border border-emerald-500/30">
@@ -683,27 +796,45 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
               {/* Grid Specifications */}
               <div className="grid grid-cols-2 gap-3 text-xs bg-slate-800/80 p-3.5 rounded-xl border border-slate-700">
                 <div>
-                  <span className="text-[10px] text-slate-400 font-semibold uppercase block">Vehicle Make / Model</span>
-                  <span className="font-bold text-white mt-0.5 block">{vehicle.brand} {vehicle.model}</span>
+                  <span className="text-[10px] text-slate-400 font-semibold uppercase block">
+                    Vehicle Make / Model
+                  </span>
+                  <span className="font-bold text-white mt-0.5 block">
+                    {vehicle.brand} {vehicle.model}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 font-semibold uppercase block">Fuel Type</span>
-                  <span className="font-bold text-white mt-0.5 block">{vehicle.fuelType}</span>
+                  <span className="text-[10px] text-slate-400 font-semibold uppercase block">
+                    Fuel Type
+                  </span>
+                  <span className="font-bold text-white mt-0.5 block">
+                    {vehicle.fuelType}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 font-semibold uppercase block">Class / Body Type</span>
-                  <span className="font-bold text-white mt-0.5 block">{vehicle.type}</span>
+                  <span className="text-[10px] text-slate-400 font-semibold uppercase block">
+                    Class / Body Type
+                  </span>
+                  <span className="font-bold text-white mt-0.5 block">
+                    {vehicle.type}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 font-semibold uppercase block">Manufacture Year</span>
-                  <span className="font-bold text-white mt-0.5 block">{vehicle.year}</span>
+                  <span className="text-[10px] text-slate-400 font-semibold uppercase block">
+                    Manufacture Year
+                  </span>
+                  <span className="font-bold text-white mt-0.5 block">
+                    {vehicle.year}
+                  </span>
                 </div>
               </div>
 
               {/* QR Verification Mock & Compliance Footer */}
               <div className="flex items-center justify-between gap-4 pt-2 border-t border-slate-800">
                 <div className="space-y-1">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Active Locker Documents</span>
+                  <span className="text-[10px] text-slate-400 block font-semibold">
+                    Active Locker Documents
+                  </span>
                   <div className="flex flex-wrap gap-1.5">
                     {vehicleDocs.map((doc) => {
                       const st = getExpiryStatus(doc.expiryDate);
@@ -725,7 +856,17 @@ export function VehicleDetails({ vehicleId }: VehicleDetailsProps) {
 
                 {/* SVG QR Code Pattern */}
                 <div className="bg-white p-1.5 rounded-xl shrink-0">
-                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-slate-900">
+                  <svg
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-slate-900"
+                  >
                     <rect width="5" height="5" x="3" y="3" rx="1" />
                     <rect width="5" height="5" x="16" y="3" rx="1" />
                     <rect width="5" height="5" x="3" y="16" rx="1" />

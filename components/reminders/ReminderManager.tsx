@@ -3,7 +3,10 @@
 import React, { useState } from 'react';
 import { useGarage } from '@/context/GarageContext';
 import { Reminder, Priority } from '@/types';
-import { ReminderStatusBadge, PriorityBadge } from '@/components/ui/StatusBadge';
+import {
+  ReminderStatusBadge,
+  PriorityBadge,
+} from '@/components/ui/StatusBadge';
 import { ReminderModal } from '@/components/modals/ReminderModal';
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog';
 import { formatDate, getDaysRemaining } from '@/lib/utils';
@@ -18,18 +21,28 @@ import {
   CheckCircle2,
   AlertTriangle,
   Info,
-  Clock
+  Clock,
 } from 'lucide-react';
 
 export function ReminderManager() {
-  const { reminders, vehicles, deleteReminder, toggleReminderComplete, openModal } = useGarage();
+  const {
+    reminders,
+    vehicles,
+    deleteReminder,
+    toggleReminderComplete,
+    openModal,
+  } = useGarage();
 
-  const [tab, setTab] = useState<'all' | 'upcoming' | 'overdue' | 'completed'>('all');
+  const [tab, setTab] = useState<'all' | 'upcoming' | 'overdue' | 'completed'>(
+    'all',
+  );
   const [priorityFilter, setPriorityFilter] = useState<string>('All');
   const [vehicleFilter, setVehicleFilter] = useState<string>('All');
 
   const [editingReminder, setEditingReminder] = useState<Reminder | null>(null);
-  const [deletingReminderId, setDeletingReminderId] = useState<string | null>(null);
+  const [deletingReminderId, setDeletingReminderId] = useState<string | null>(
+    null,
+  );
 
   // Filter logic
   const filteredReminders = reminders.filter((rem) => {
@@ -44,8 +57,10 @@ export function ReminderManager() {
     if (tab === 'overdue' && !isOverdue) return false;
     if (tab === 'completed' && !rem.completed) return false;
 
-    if (priorityFilter !== 'All' && rem.priority !== priorityFilter) return false;
-    if (vehicleFilter !== 'All' && rem.vehicleId !== vehicleFilter) return false;
+    if (priorityFilter !== 'All' && rem.priority !== priorityFilter)
+      return false;
+    if (vehicleFilter !== 'All' && rem.vehicleId !== vehicleFilter)
+      return false;
 
     return true;
   });
@@ -62,15 +77,18 @@ export function ReminderManager() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Expiry & Maintenance Reminders</h2>
+          <h2 className="text-xl font-bold text-slate-900">
+            Expiry & Maintenance Reminders
+          </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Never miss insurance renewals, PUC emission tests, or periodic oil change intervals
+            Never miss insurance renewals, PUC emission tests, or periodic oil
+            change intervals
           </p>
         </div>
 
         <button
           onClick={() => openModal('reminder')}
-          className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 self-start sm:self-auto"
+          className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           Schedule Reminder
@@ -78,12 +96,16 @@ export function ReminderManager() {
       </div>
 
       {/* Supabase Notification Disclaimer Banner */}
-      <div className="bg-gradient-to-r from-blue-900 via-slate-900 to-blue-950 rounded-2xl p-4 text-white shadow-sm flex items-start gap-3 border border-blue-800/60">
+      <div className="bg-[#141415] rounded-2xl p-4 text-white shadow-sm flex items-start gap-3 border border-blue-800/60">
         <Info className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
         <div className="text-xs">
-          <h4 className="font-bold text-blue-200">Automated Notification Infrastructure Notice</h4>
+          <h4 className="font-bold text-blue-200">
+            Automated Notification Infrastructure Notice
+          </h4>
           <p className="text-slate-300 mt-0.5 leading-relaxed">
-            In-app dashboard countdowns and color status indicators are active right now. Automated Email, SMS, and WhatsApp alerts will be dispatched automatically once Supabase edge functions are enabled.
+            In-app dashboard countdowns and color status indicators are active
+            right now. Automated Email, SMS, and WhatsApp alerts will be
+            dispatched automatically once Supabase edge functions are enabled.
           </p>
         </div>
       </div>
@@ -95,7 +117,9 @@ export function ReminderManager() {
           <button
             onClick={() => setTab('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-              tab === 'all' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              tab === 'all'
+                ? 'bg-white text-blue-600 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             All Reminders ({reminders.length})
@@ -103,7 +127,9 @@ export function ReminderManager() {
           <button
             onClick={() => setTab('upcoming')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-              tab === 'upcoming' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              tab === 'upcoming'
+                ? 'bg-white text-blue-600 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Upcoming
@@ -111,7 +137,9 @@ export function ReminderManager() {
           <button
             onClick={() => setTab('overdue')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-              tab === 'overdue' ? 'bg-white text-rose-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              tab === 'overdue'
+                ? 'bg-white text-rose-600 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Overdue
@@ -119,7 +147,9 @@ export function ReminderManager() {
           <button
             onClick={() => setTab('completed')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-              tab === 'completed' ? 'bg-white text-emerald-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              tab === 'completed'
+                ? 'bg-white text-emerald-600 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             Completed
@@ -160,7 +190,9 @@ export function ReminderManager() {
           <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
             <Bell className="w-8 h-8" />
           </div>
-          <h3 className="font-bold text-slate-900 text-lg">No reminders found</h3>
+          <h3 className="font-bold text-slate-900 text-lg">
+            No reminders found
+          </h3>
           <p className="text-xs text-slate-500 max-w-sm mt-1 mb-6">
             There are no active reminders matching the selected filter.
           </p>
@@ -180,12 +212,12 @@ export function ReminderManager() {
             return (
               <div
                 key={rem.id}
-                className={`bg-white rounded-2xl border p-5 shadow-xs transition-all flex flex-col justify-between ${
+                className={`bg-white rounded-2xl border p-5 shadow-xs transition-colors flex flex-col justify-between ${
                   rem.completed
                     ? 'border-slate-200 bg-slate-50/60 opacity-80'
                     : days < 0
-                    ? 'border-rose-200 bg-rose-50/20 hover:border-rose-300'
-                    : 'border-slate-200/80 hover:shadow-md'
+                      ? 'border-rose-200 bg-rose-50/20 hover:border-rose-300'
+                      : 'border-slate-200/80 hover:shadow-md'
                 }`}
               >
                 <div>
@@ -206,7 +238,9 @@ export function ReminderManager() {
                         </div>
                         <h4
                           className={`font-bold text-sm mt-1.5 ${
-                            rem.completed ? 'line-through text-slate-400' : 'text-slate-900'
+                            rem.completed
+                              ? 'line-through text-slate-400'
+                              : 'text-slate-900'
                           }`}
                         >
                           {rem.title}
@@ -214,12 +248,17 @@ export function ReminderManager() {
                       </div>
                     </div>
 
-                    <ReminderStatusBadge completed={rem.completed} dueDateStr={rem.dueDate} />
+                    <ReminderStatusBadge
+                      completed={rem.completed}
+                      dueDateStr={rem.dueDate}
+                    />
                   </div>
 
                   <div className="mt-4 p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs flex items-center justify-between">
                     <span className="text-slate-400">Assigned Vehicle:</span>
-                    <span className="font-bold text-slate-800">{veh?.name || 'N/A'}</span>
+                    <span className="font-bold text-slate-800">
+                      {veh?.name || 'N/A'}
+                    </span>
                   </div>
 
                   {rem.notes && (
@@ -231,7 +270,10 @@ export function ReminderManager() {
 
                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                   <span className="text-slate-500 font-medium">
-                    Due Date: <strong className="text-slate-900">{formatDate(rem.dueDate)}</strong>
+                    Due Date:{' '}
+                    <strong className="text-slate-900">
+                      {formatDate(rem.dueDate)}
+                    </strong>
                   </span>
 
                   <div className="flex items-center gap-1">

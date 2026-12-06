@@ -13,7 +13,7 @@ export function InstallAppBanner() {
     dismissBanner,
     openInstallModal,
     installApp,
-    isIOS
+    isIOS,
   } = usePWA();
 
   // Don't show if already installed, in standalone mode, or dismissed
@@ -36,7 +36,7 @@ export function InstallAppBanner() {
 
   return (
     <div className="fixed bottom-16 md:bottom-5 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-40 animate-in slide-in-from-bottom duration-300">
-      <div className="bg-slate-900/95 backdrop-blur-md text-white p-3.5 sm:p-4 rounded-2xl shadow-2xl border border-slate-700/80 flex items-center justify-between gap-3">
+      <div className="bg-slate-900/95 backdrop-blur-md text-white p-3.5 sm:p-4 rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-slate-700/80 flex items-center justify-between gap-3">
         {/* Icon & Title */}
         <div className="flex items-center gap-3 min-w-0">
           <img
@@ -46,7 +46,7 @@ export function InstallAppBanner() {
           />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <h4 className="text-xs sm:text-sm font-extrabold text-white truncate">
+              <h4 className="text-xs sm:text-sm font-medium text-white truncate">
                 Install My Garage
               </h4>
               <span className="px-1.5 py-0.2 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded text-[9px] font-bold shrink-0">
@@ -63,7 +63,7 @@ export function InstallAppBanner() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleAction}
-            className="px-3.5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95"
+            className="px-3.5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium text-xs rounded-xl shadow-md transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap active:scale-95"
           >
             <Download className="w-3.5 h-3.5 text-white" />
             <span>Install</span>

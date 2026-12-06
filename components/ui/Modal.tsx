@@ -52,34 +52,34 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto bg-slate-950/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto bg-black/50 backdrop-blur-xs transition-opacity duration-200"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className={`relative w-full ${widthClasses} bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all animate-in slide-in-from-bottom-full sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-200 max-h-[90vh] flex flex-col`}
+        className={`relative w-full ${widthClasses} bg-white rounded-t-2xl sm:rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-black/[0.08] overflow-hidden transform transition-[transform,opacity] duration-200 max-h-[90vh] flex flex-col`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile Drag Indicator Handle Bar */}
-        <div className="sm:hidden pt-3 pb-1 flex justify-center bg-slate-50/90 border-b border-slate-100">
-          <div className="w-12 h-1.5 rounded-full bg-slate-300" />
+        <div className="sm:hidden pt-3 pb-1 flex justify-center bg-[#fafafa] border-b border-black/[0.08]">
+          <div className="w-10 h-1 rounded-full bg-neutral-300" />
         </div>
 
         {/* Modal Header */}
-        <div className="flex items-start justify-between px-6 py-4 sm:py-5 border-b border-slate-100 bg-slate-50/70 shrink-0">
+        <div className="flex items-start justify-between px-6 py-4 border-b border-black/[0.08] bg-[#fafafa] shrink-0">
           <div>
-            <h3 id="modal-title" className="text-base sm:text-lg font-extrabold text-slate-900">{title}</h3>
-            {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+            <h3 id="modal-title" className="text-base font-medium text-[#171717]">{title}</h3>
+            {subtitle && <p className="text-xs text-[#737373] mt-0.5">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 p-1.5 rounded-lg transition-colors cursor-pointer"
+            className="text-[#737373] hover:text-[#171717] hover:bg-neutral-200/60 p-1.5 rounded-lg transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 

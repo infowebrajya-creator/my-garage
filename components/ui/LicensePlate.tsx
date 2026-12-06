@@ -23,17 +23,17 @@ export function LicensePlate({ number, isCommercial = false, size = 'md' }: Lice
 
   return (
     <div
-      className={`inline-flex items-center font-mono font-black rounded-lg shadow-2xs tracking-wider uppercase select-none ${sizeClasses} ${
+      className={`inline-flex items-center font-mono font-semibold rounded-md tracking-[0.06em] uppercase select-none tabular-nums ${sizeClasses} ${
         isCommercial
-          ? 'bg-[#FFCC00] text-slate-950 border-slate-900/90'
-          : 'bg-white text-slate-900 border-slate-800/80'
+          ? 'bg-[#FFCC00] text-[#171717] border-neutral-900/80'
+          : 'bg-white text-[#171717] border-neutral-800/70'
       }`}
       title="HSRP Registration Plate"
     >
       {/* HSRP Blue IND Emblem Box */}
-      <div className="flex flex-col items-center justify-center leading-none pr-1 border-r border-slate-900/30">
-        <span className="w-1.5 h-1.5 rounded-full border border-blue-700 bg-blue-600 inline-block mb-0.5" />
-        <span className={`font-black text-blue-900 tracking-tighter ${indSizeClasses}`}>IND</span>
+      <div className="flex flex-col items-center justify-center leading-none pr-1 border-r border-neutral-900/25">
+        <span className="w-1.5 h-1.5 rounded-full border border-[#1D4ED8] bg-[#2563EB] inline-block mb-0.5" />
+        <span className={`font-semibold text-[#1E3A8A] ${indSizeClasses}`}>IND</span>
       </div>
 
       <span>{number}</span>

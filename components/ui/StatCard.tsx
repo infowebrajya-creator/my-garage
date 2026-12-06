@@ -26,48 +26,48 @@ export function StatCard({
   onClick,
 }: StatCardProps) {
   const badgeStyles = {
-    success: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 shadow-xs',
-    warning: 'bg-amber-50 text-amber-700 border-amber-200/80 shadow-xs',
-    danger: 'bg-rose-50 text-rose-700 border-rose-200/80 shadow-xs',
-    info: 'bg-blue-50 text-blue-700 border-blue-200/80 shadow-xs',
-    neutral: 'bg-slate-100 text-slate-700 border-slate-200',
+    success: 'bg-emerald-50 text-[#16a34a] border-emerald-200/80',
+    warning: 'bg-amber-50 text-amber-700 border-amber-200/80',
+    danger: 'bg-red-50 text-[#dc2626] border-red-200/80',
+    info: 'bg-blue-50 text-[#2563EB] border-blue-200/80',
+    neutral: 'bg-[#f4f4f5] text-[#525252] border-black/[0.08]',
   };
 
   const badgeDots = {
-    success: 'bg-emerald-500',
-    warning: 'bg-amber-500',
-    danger: 'bg-rose-500',
-    info: 'bg-blue-500',
-    neutral: 'bg-slate-400',
+    success: 'bg-[#16a34a]',
+    warning: 'bg-amber-600',
+    danger: 'bg-[#dc2626]',
+    info: 'bg-[#2563EB]',
+    neutral: 'bg-[#737373]',
   };
 
   return (
     <div
       onClick={onClick}
-      className={`bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ${
-        onClick ? 'cursor-pointer hover:-translate-y-1' : ''
+      className={`bg-white rounded-xl p-5 border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors flex flex-col justify-between relative ${
+        onClick ? 'cursor-pointer hover:border-black/[0.16]' : ''
       }`}
     >
-      <div className="flex items-center justify-between relative z-10">
-        <div className={`p-3 rounded-2xl ${iconBgColor} ${iconTextColor} transition-transform group-hover:scale-110 duration-300 shadow-xs`}>
-          <Icon className="w-5.5 h-5.5" />
+      <div className="flex items-center justify-between">
+        <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${iconBgColor} ${iconTextColor}`}>
+          <Icon className="w-4 h-4" strokeWidth={1.5} />
         </div>
         {badge && (
           <span
-            className={`px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border flex items-center gap-1.5 ${
+            className={`px-2 py-0.5 rounded-md text-xs font-medium border flex items-center gap-1.5 ${
               badgeStyles[badge.variant]
             }`}
           >
-            <span className={`w-1.5 h-1.5 rounded-full ${badgeDots[badge.variant]} animate-pulse`} />
+            <span className={`w-1.5 h-1.5 rounded-full ${badgeDots[badge.variant]}`} />
             {badge.text}
           </span>
         )}
       </div>
 
-      <div className="mt-5 relative z-10">
-        <h4 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">{title}</h4>
-        <p className="text-3xl font-extrabold text-slate-900 mt-1 tracking-tight">{value}</p>
-        {subtitle && <p className="text-xs text-slate-500 font-medium mt-1">{subtitle}</p>}
+      <div className="mt-4">
+        <h4 className="text-xs font-medium text-[#737373]">{title}</h4>
+        <p className="text-[28px] leading-none font-medium text-[#171717] mt-2 tabular-nums">{value}</p>
+        {subtitle && <p className="text-xs text-[#525252] mt-1.5">{subtitle}</p>}
       </div>
     </div>
   );

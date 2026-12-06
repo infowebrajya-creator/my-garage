@@ -50,8 +50,6 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
     switch (pathname) {
       case '/vehicles':
         return { title: 'My Vehicles', category: 'Garage Fleet' };
-      case '/tracking':
-        return { title: 'Live GPS Telematics', category: 'Route Tracking' };
       case '/documents':
         return { title: 'Document Locker', category: 'Legal & Expiries' };
       case '/services':
@@ -82,54 +80,54 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
   const notificationCount = expiringDocs.length + activeReminders.length;
 
   return (
-    <header className="h-18 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+    <header className="h-16 bg-[#fafafa]/90 backdrop-blur-sm border-b border-black/[0.08] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
       {/* Left: Mobile Drawer Trigger & Breadcrumbs */}
       <div className="flex items-center gap-3">
         <button
           onClick={onOpenMobileSidebar}
-          className="md:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+          className="md:hidden p-2 text-[#525252] hover:text-[#171717] hover:bg-neutral-100 rounded-lg transition-colors cursor-pointer"
           aria-label="Open Navigation Drawer"
         >
-          <Menu className="w-5.5 h-5.5" />
+          <Menu className="w-5 h-5" strokeWidth={1.5} />
         </button>
 
         <img
           src="/images/webrajya_logo_badge.png"
           alt="WebRajya My Garage Logo"
-          className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
+          className="w-8 h-8 object-contain shrink-0 md:hidden"
         />
 
         <div>
-          <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 font-semibold tracking-wide uppercase">
+          <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#737373]">
             <span>WebRajya My Garage</span>
-            <ChevronRight className="w-3 h-3 text-slate-400" />
-            <span className="text-blue-600 font-extrabold">{category}</span>
+            <ChevronRight className="w-3 h-3 text-[#737373]" strokeWidth={1.5} />
+            <span className="text-[#525252] font-medium">{category}</span>
           </div>
-          <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight">{title}</h1>
+          <h1 className="text-base sm:text-lg font-medium text-[#171717] leading-tight">{title}</h1>
         </div>
       </div>
 
       {/* Global Search Input */}
       <div className="flex-1 max-w-md mx-4 hidden md:block">
-        <div className="relative group">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 group-focus-within:text-blue-600 transition-colors" />
+        <div className="relative">
+          <Search className="w-4 h-4 text-[#737373] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
           <input
             id="global-search-input"
             type="text"
-            placeholder="Search vehicles, documents, expenses, service records..."
+            placeholder="Search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-14 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 focus:bg-white focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15 text-xs font-medium text-slate-800 transition-all placeholder:text-slate-400"
+            className="w-full h-9 pl-9 pr-12 rounded-lg bg-white border border-black/[0.08] hover:border-black/[0.16] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15 text-[13px] text-[#171717] transition-colors placeholder:text-[#737373]"
           />
           {searchQuery ? (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded-full"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] hover:text-[#171717] p-0.5 rounded"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3.5 h-3.5" strokeWidth={1.5} />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono font-bold text-slate-400 bg-slate-200/70 border border-slate-300/60 rounded">
+            <kbd className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[11px] font-mono text-[#737373] bg-[#f4f4f5] border border-black/[0.08] rounded">
               ⌘K
             </kbd>
           )}
@@ -137,21 +135,21 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
       </div>
 
       {/* Right Actions: Install App, Notifications & Profile Dropdown */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-2">
         {/* PWA Install Button */}
         {isStandalone ? (
-          <span className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-xl text-[11px] font-bold shadow-2xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-            <span>App Mode</span>
+          <span className="hidden sm:flex items-center gap-1.5 px-2.5 h-9 bg-emerald-50 text-[#16a34a] border border-emerald-200/80 rounded-lg text-xs font-medium">
+            <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
+            <span>App mode</span>
           </span>
         ) : (
           <button
             onClick={openInstallModal}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 border border-amber-300/80 rounded-xl text-xs font-bold transition-all shadow-2xs hover:shadow-xs active:scale-95 cursor-pointer"
-            title="Install Nandan Travels as standalone mobile/desktop app"
+            className="flex items-center gap-1.5 px-3 h-9 bg-white hover:bg-[#f4f4f5] text-[#171717] border border-black/[0.08] rounded-lg text-xs font-medium transition-colors cursor-pointer"
+            title="Install app"
           >
-            <Download className="w-3.5 h-3.5 text-amber-600" />
-            <span className="hidden sm:inline">Install App</span>
+            <Download className="w-4 h-4 text-[#525252]" strokeWidth={1.5} />
+            <span className="hidden sm:inline">Install app</span>
           </button>
         )}
 
@@ -162,12 +160,12 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
               setShowNotifications(!showNotifications);
               setShowProfileMenu(false);
             }}
-            className="p-2 sm:p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors relative border border-transparent hover:border-slate-200 cursor-pointer"
+            className="w-9 h-9 rounded-lg text-[#525252] hover:text-[#171717] hover:bg-[#f4f4f5] transition-colors relative border border-transparent hover:border-black/[0.08] flex items-center justify-center cursor-pointer"
             aria-label="Notifications"
           >
-            <Bell className="w-5 h-5" />
+            <Bell className="w-4 h-4" strokeWidth={1.5} />
             {notificationCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-rose-500 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center animate-pulse shadow-md shadow-rose-500/40">
+              <span className="absolute top-1 right-1 min-w-4 h-4 px-1 bg-[#dc2626] text-white text-[10px] font-medium tabular-nums rounded-full flex items-center justify-center">
                 {notificationCount}
               </span>
             )}
@@ -175,24 +173,22 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
 
           {/* Notification Popover Dropdown */}
           {showNotifications && (
-            <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 p-4 animate-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-black/[0.08] z-50 p-4">
+              <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] mb-3">
                 <div className="flex items-center gap-2">
-                  <div className="p-1.5 bg-blue-50 text-blue-600 rounded-lg">
-                    <Bell className="w-4 h-4" />
-                  </div>
-                  <h4 className="font-bold text-sm text-slate-900">Notifications & Expiries</h4>
+                  <Bell className="w-4 h-4 text-[#525252]" strokeWidth={1.5} />
+                  <h4 className="font-medium text-sm text-[#171717]">Notifications &amp; expiries</h4>
                 </div>
-                <span className="text-[11px] font-bold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full border border-blue-100">
-                  {notificationCount} Active
+                <span className="text-xs font-mono tabular-nums text-[#737373]">
+                  {notificationCount} active
                 </span>
               </div>
 
-              <div className="max-h-72 overflow-y-auto space-y-2.5 pr-1">
+              <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
                 {notificationCount === 0 ? (
-                  <div className="py-6 text-center text-xs text-slate-400 flex flex-col items-center gap-2">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-500" />
-                    <span>All documents and reminders are up to date!</span>
+                  <div className="py-6 text-center text-xs text-[#737373] flex flex-col items-center gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#16a34a]" strokeWidth={1.5} />
+                    <span>All documents and reminders are up to date</span>
                   </div>
                 ) : (
                   <>
@@ -206,22 +202,23 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
                           key={doc.id}
                           href="/documents"
                           onClick={() => setShowNotifications(false)}
-                          className={`p-3 rounded-xl border flex items-start gap-3 transition-all hover:scale-[1.01] ${
+                          className={`p-3 rounded-lg border flex items-start gap-2.5 transition-colors ${
                             isExpired
-                              ? 'bg-rose-50/70 border-rose-200/90 text-rose-950'
-                              : 'bg-amber-50/70 border-amber-200/90 text-amber-950'
+                              ? 'bg-red-50/60 border-red-200/80 text-[#171717] hover:bg-red-50'
+                              : 'bg-amber-50/60 border-amber-200/80 text-[#171717] hover:bg-amber-50'
                           }`}
                         >
                           <AlertTriangle
                             className={`w-4 h-4 shrink-0 mt-0.5 ${
-                              isExpired ? 'text-rose-600' : 'text-amber-600'
+                              isExpired ? 'text-[#dc2626]' : 'text-amber-600'
                             }`}
+                            strokeWidth={1.5}
                           />
                           <div className="flex-1 text-xs">
-                            <div className="font-bold">
+                            <div className="font-medium">
                               {veh?.name || 'Vehicle'} - {doc.type}
                             </div>
-                            <div className="text-[11px] opacity-80 mt-0.5">
+                            <div className="text-xs text-[#525252] mt-0.5 tabular-nums">
                               {isExpired
                                 ? `Expired ${Math.abs(days)} days ago`
                                 : `Expiring in ${days} days`}
@@ -236,12 +233,12 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
                         key={rem.id}
                         href="/reminders"
                         onClick={() => setShowNotifications(false)}
-                        className="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-start gap-3 transition-colors text-xs"
+                        className="p-3 rounded-lg border border-black/[0.08] bg-[#fafafa] hover:bg-[#f4f4f5] flex items-start gap-2.5 transition-colors text-xs"
                       >
-                        <Bell className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                        <Bell className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" strokeWidth={1.5} />
                         <div>
-                          <div className="font-bold text-slate-900">{rem.title}</div>
-                          <div className="text-slate-500 text-[11px] mt-0.5">Due: {rem.dueDate}</div>
+                          <div className="font-medium text-[#171717]">{rem.title}</div>
+                          <div className="text-[#737373] text-xs mt-0.5 tabular-nums">Due: {rem.dueDate}</div>
                         </div>
                       </Link>
                     ))}
@@ -249,13 +246,13 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
                 )}
               </div>
 
-              <div className="pt-3 mt-3 border-t border-slate-100 text-center">
+              <div className="pt-3 mt-3 border-t border-black/[0.08] text-center">
                 <Link
                   href="/reminders"
                   onClick={() => setShowNotifications(false)}
-                  className="text-xs font-bold text-blue-600 hover:text-blue-700"
+                  className="text-xs font-medium text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
                 >
-                  Manage All Reminders & Alert Channels &rarr;
+                  Manage all reminders &rarr;
                 </Link>
               </div>
             </div>
@@ -269,7 +266,7 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
               setShowProfileMenu(!showProfileMenu);
               setShowNotifications(false);
             }}
-            className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200 cursor-pointer"
+            className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-[#f4f4f5] transition-colors border border-transparent hover:border-black/[0.08] cursor-pointer"
           >
             <img
               src={
@@ -277,43 +274,40 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
                 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
               }
               alt="Avatar"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-emerald-600/40 shadow-xs"
+              className="w-8 h-8 rounded-full object-cover border border-black/[0.08]"
             />
             <div className="hidden lg:block text-left">
-              <div className="text-xs font-extrabold text-slate-900 leading-none">{settings.name}</div>
-              <div className="text-[10px] font-extrabold text-emerald-700 mt-1 leading-none uppercase tracking-wider">
-                Fleet Administrator
+              <div className="text-xs font-medium text-[#171717] leading-none">{settings.name}</div>
+              <div className="text-[11px] text-[#737373] mt-1 leading-none">
+                Fleet administrator
               </div>
             </div>
           </button>
 
           {/* Profile Menu Dropdown */}
           {showProfileMenu && (
-            <div className="absolute right-0 mt-3 w-60 bg-white rounded-2xl shadow-2xl border border-slate-200 z-50 p-2 animate-in zoom-in-95 duration-150">
-              <div className="px-3 py-3 border-b border-slate-100 mb-1">
-                <p className="text-xs font-extrabold text-slate-900">{settings.name}</p>
-                <p className="text-[11px] text-slate-500 truncate mt-0.5">{settings.email}</p>
-                <span className="inline-block mt-2 px-2 py-0.5 rounded text-[9px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200">
-                  Account Owner
-                </span>
+            <div className="absolute right-0 mt-2 w-60 bg-white rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.06)] border border-black/[0.08] z-50 p-2">
+              <div className="px-3 py-2.5 border-b border-black/[0.08] mb-1">
+                <p className="text-xs font-medium text-[#171717]">{settings.name}</p>
+                <p className="text-xs text-[#737373] truncate mt-0.5">{settings.email}</p>
               </div>
 
               <Link
                 href="/settings"
                 onClick={() => setShowProfileMenu(false)}
-                className="flex items-center gap-2.5 px-3 py-2.5 text-xs text-slate-700 hover:bg-slate-100 rounded-xl transition-colors font-semibold"
+                className="flex items-center gap-2.5 px-3 h-9 text-xs text-[#525252] hover:text-[#171717] hover:bg-[#f4f4f5] rounded-lg transition-colors font-medium"
               >
-                <Settings className="w-4 h-4 text-slate-500" />
-                <span>Account Settings</span>
+                <Settings className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
+                <span>Account settings</span>
               </Link>
 
               <Link
                 href="/billing"
                 onClick={() => setShowProfileMenu(false)}
-                className="flex items-center gap-2.5 px-3 py-2.5 text-xs text-slate-700 hover:bg-slate-100 rounded-xl transition-colors font-semibold"
+                className="flex items-center gap-2.5 px-3 h-9 text-xs text-[#525252] hover:text-[#171717] hover:bg-[#f4f4f5] rounded-lg transition-colors font-medium"
               >
-                <CreditCard className="w-4 h-4 text-slate-500" />
-                <span>Billing & Subscription</span>
+                <CreditCard className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
+                <span>Billing &amp; subscription</span>
               </Link>
 
               <button
@@ -321,20 +315,20 @@ export function Header({ onOpenMobileSidebar }: HeaderProps) {
                   setShowProfileMenu(false);
                   openInstallModal();
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs text-amber-700 hover:bg-amber-50 rounded-xl transition-colors font-bold cursor-pointer text-left"
+                className="w-full flex items-center gap-2.5 px-3 h-9 text-xs text-[#525252] hover:text-[#171717] hover:bg-[#f4f4f5] rounded-lg transition-colors font-medium cursor-pointer text-left"
               >
-                <Download className="w-4 h-4 text-amber-600" />
-                <span>{isStandalone ? 'App Mode Details' : 'Install App (PWA)'}</span>
+                <Download className="w-4 h-4 text-[#737373]" strokeWidth={1.5} />
+                <span>{isStandalone ? 'App mode details' : 'Install app'}</span>
               </button>
 
-              <div className="border-t border-slate-100 my-1 pt-1">
+              <div className="border-t border-black/[0.08] my-1 pt-1">
                 <Link
                   href="/auth/login"
                   onClick={() => setShowProfileMenu(false)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 text-xs text-rose-600 hover:bg-rose-50 rounded-xl transition-colors font-semibold"
+                  className="flex items-center gap-2.5 px-3 h-9 text-xs text-[#dc2626] hover:bg-red-50/60 rounded-lg transition-colors font-medium"
                 >
-                  <LogOut className="w-4 h-4 text-rose-500" />
-                  <span>Sign Out</span>
+                  <LogOut className="w-4 h-4" strokeWidth={1.5} />
+                  <span>Sign out</span>
                 </Link>
               </div>
             </div>
