@@ -11,30 +11,30 @@ export default function ServiceProvidersPage() {
   const providers = [
     {
       id: 'sp-1',
-      name: 'Apex Commercial Truck Care & Workshop',
-      category: 'Heavy Truck Service & Engine Overhaul',
+      name: 'Tata Authorized Commercial Care',
+      category: 'Heavy Truck Service & Diagnostics',
       rating: '4.9',
       phone: '+91 98900 12345',
-      address: 'Plot 42, MIDC Industrial Zone, Pune',
-      specialty: 'Volvo, Scania, Tata Heavy Trucks',
+      address: 'MIDC Chakan, Pune',
+      specialty: 'Tata Prima, Ace Gold CNG, Brake & Engine Overhaul',
     },
     {
       id: 'sp-2',
-      name: 'Star Auto Electricals & Battery Hub',
-      category: 'Electrical & Alternator Repairs',
+      name: 'Highway Retreads & Alignment',
+      category: 'Tyres & Wheel Alignment',
       rating: '4.8',
-      phone: '+91 98220 54321',
-      address: 'Shop 12, Transport Nagar, Mumbai',
-      specialty: 'Commercial Fleets, Starter Motors, Batteries',
+      phone: '+91 97550 54321',
+      address: 'AB Road Transport Nagar, Indore',
+      specialty: 'Multi-axle coach tyres, balancing & suspension',
     },
     {
       id: 'sp-3',
-      name: 'Express Tyre Retreading & Alignment',
-      category: 'Tyres & Wheel Alignment',
-      rating: '4.7',
-      phone: '+91 97660 99887',
-      address: 'NH 48 Highway Hub, Bengaluru',
-      specialty: 'Heavy Truck & Bus Multi-Axle Tyres',
+      name: 'Galaxy Toyota Service Center',
+      category: 'Authorized Passenger & Hybrid Care',
+      rating: '4.9',
+      phone: '+91 98112 99887',
+      address: 'Okhla Industrial Area Phase II, New Delhi',
+      specialty: 'Toyota Innova Hycross hybrid servicing',
     },
   ];
 
@@ -70,6 +70,13 @@ export default function ServiceProvidersPage() {
           </button>
         </div>
 
+        {providers.length === 0 ? (
+          <div className="bg-white p-10 rounded-xl border border-black/[0.08] text-center space-y-2">
+            <Wrench className="w-6 h-6 text-[#737373] mx-auto" strokeWidth={1.5} />
+            <h3 className="text-sm font-medium text-[#171717]">No service providers added</h3>
+            <p className="text-xs text-[#737373]">Add partner workshops and garages to track maintenance contacts</p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {providers.map((p) => (
             <div
@@ -113,6 +120,7 @@ export default function ServiceProvidersPage() {
             </div>
           ))}
         </div>
+        )}
       </div>
     </AppLayout>
   );

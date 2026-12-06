@@ -11,30 +11,30 @@ export default function BranchesPage() {
   const branches = [
     {
       id: 'br-1',
-      name: 'Main Branch - Logistics Hub',
-      city: 'Mumbai',
-      address: 'Plot 104, Transport Nagar, Kalamboli, Navi Mumbai',
-      vehiclesCount: 14,
-      driversCount: 10,
-      manager: 'Ravi Kumar',
+      name: 'Pune Chakan Logistics Hub',
+      city: 'Pune',
+      address: 'Plot 42, MIDC Phase II, Chakan, Pune',
+      vehiclesCount: 2,
+      driversCount: 2,
+      manager: 'Rajesh Sharma',
     },
     {
       id: 'br-2',
-      name: 'South Region Branch',
-      city: 'Bengaluru',
-      address: 'Electronic City Phase 2, Hosur Road, Bengaluru',
-      vehiclesCount: 6,
-      driversCount: 5,
-      manager: 'Suresh Patil',
+      name: 'Indore Central Depot',
+      city: 'Indore',
+      address: 'Transport Nagar, AB Road, Indore',
+      vehiclesCount: 1,
+      driversCount: 1,
+      manager: 'Vikram Patel',
     },
     {
       id: 'br-3',
-      name: 'North Region Branch',
-      city: 'Delhi NCR',
-      address: 'Sanjay Gandhi Transport Nagar, GT Karnal Road, Delhi',
-      vehiclesCount: 4,
-      driversCount: 3,
-      manager: 'Anil Kumar',
+      name: 'Surat Freight Terminal',
+      city: 'Surat',
+      address: 'Palsana Highway Hub, NH-48, Surat',
+      vehiclesCount: 2,
+      driversCount: 1,
+      manager: 'Arvind Nair',
     },
   ];
 
@@ -66,6 +66,13 @@ export default function BranchesPage() {
           </button>
         </div>
 
+        {branches.length === 0 ? (
+          <div className="bg-white p-10 rounded-xl border border-black/[0.08] text-center space-y-2">
+            <Building2 className="w-6 h-6 text-[#737373] mx-auto" strokeWidth={1.5} />
+            <h3 className="text-sm font-medium text-[#171717]">No branches added</h3>
+            <p className="text-xs text-[#737373]">Add your first fleet branch or depot to organize vehicles and drivers</p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {branches.map((b) => (
             <div
@@ -116,6 +123,7 @@ export default function BranchesPage() {
             </div>
           ))}
         </div>
+        )}
       </div>
     </AppLayout>
   );

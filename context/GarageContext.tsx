@@ -142,15 +142,14 @@ export function GarageProvider({ children }: { children: React.ReactNode }) {
           });
         };
 
-        const finalV = v.length > 0 ? v : INITIAL_VEHICLES;
-        const finalD = d.length > 0 ? d : INITIAL_DOCUMENTS;
-        const finalS = s.length > 0 ? s : INITIAL_SERVICES;
-        const finalE = e.length > 0 ? e : INITIAL_EXPENSES;
-        const finalR = r.length > 0 ? r : INITIAL_REMINDERS;
-        const finalDrv = drv.length > 0 ? drv : INITIAL_DRIVERS;
-        const rawTrp = trp.length > 0 ? trp : INITIAL_TRIPS;
-        const finalTrp = updateActiveTripsDate(rawTrp);
-        const finalChl = chl.length > 0 ? chl : INITIAL_CHALLANS;
+        const finalV = v;
+        const finalD = d;
+        const finalS = s;
+        const finalE = e;
+        const finalR = r;
+        const finalDrv = drv;
+        const finalTrp = updateActiveTripsDate(trp);
+        const finalChl = chl;
 
         setVehicles(finalV);
         setDocuments(finalD);
@@ -161,15 +160,6 @@ export function GarageProvider({ children }: { children: React.ReactNode }) {
         setTrips(finalTrp);
         setChallans(finalChl);
         setSettings(StorageService.getSettings());
-
-        if (v.length === 0) StorageService.saveVehicles(finalV);
-        if (d.length === 0) StorageService.saveDocuments(finalD);
-        if (s.length === 0) StorageService.saveServices(finalS);
-        if (e.length === 0) StorageService.saveExpenses(finalE);
-        if (r.length === 0) StorageService.saveReminders(finalR);
-        if (drv.length === 0) StorageService.saveDrivers(finalDrv);
-        if (trp.length === 0) StorageService.saveTrips(finalTrp);
-        if (chl.length === 0) StorageService.saveChallans(finalChl);
       } catch (err) {
         console.error('Failed to load storage data:', err);
       } finally {

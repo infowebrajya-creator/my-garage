@@ -22,8 +22,32 @@ import {
   INITIAL_USER_SETTINGS
 } from './mock-data';
 
+const DEMO_CLEANED_FLAG = 'mygarage_demo_v2_seeded';
+
+const clearLegacyDemoDataOnce = () => {
+  if (typeof window === 'undefined') return;
+  try {
+    if (localStorage.getItem(DEMO_CLEANED_FLAG) === '1') return;
+    [
+      'nandan_vehicles_v1',
+      'nandan_documents_v1',
+      'nandan_services_v1',
+      'nandan_expenses_v1',
+      'nandan_reminders_v1',
+      'nandan_drivers_v1',
+      'nandan_trips_v1',
+      'nandan_challans_v1',
+      'nandan_settings_v1',
+    ].forEach((k) => localStorage.removeItem(k));
+    localStorage.setItem(DEMO_CLEANED_FLAG, '1');
+  } catch {
+    // Safe fail
+  }
+};
+
 const getStoredData = <T>(key: string, initialData: T[]): T[] => {
   if (typeof window === 'undefined') return initialData;
+  clearLegacyDemoDataOnce();
   try {
     const item = localStorage.getItem(key);
     if (item === null) return initialData;
